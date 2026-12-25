@@ -42,7 +42,7 @@ const openExternalLinksInNewTab = (html: string) =>
     href.startsWith(SITE.url) ? anchor : `${anchor} target="_blank" rel="noopener noreferrer"`,
   );
 
-export const adUnit = `<div class="ad"><ins class="adsbygoogle" style="display:block" data-ad-client="${ADSENSE.client}" data-ad-slot="${ADSENSE.slot}" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>`;
+export const adUnit = `<div class="ad"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script><ins class="adsbygoogle" style="display:block" data-ad-client="${ADSENSE.client}" data-ad-slot="${ADSENSE.slot}" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>`;
 
 const insertMidArticleAd = (html: string) => {
   const containers = /<(\/?)(blockquote|ul|ol|table|figure|pre|details|p)\b[^>]*>/g;

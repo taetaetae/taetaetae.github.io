@@ -1,7 +1,7 @@
 ---
 import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
 import '../styles/global.css';
-import { ADSENSE, ANALYTICS, SITE, SOCIALS, VERIFICATION } from '../consts';
+import { ANALYTICS, SITE, SOCIALS, VERIFICATION } from '../consts';
 import { SHARE_IMAGE } from '../lib/images';
 
 interface Props {
@@ -84,11 +84,6 @@ const isCurrent = (href: string) => path.startsWith(href);
     <meta name="twitter:image" content={absoluteImage} />
     {jsonLd && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
 
-    <script
-      is:inline
-      async
-      src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE.client}`}
-      crossorigin="anonymous"></script>
     {
       ANALYTICS.gaMeasurementId && (
         <>
