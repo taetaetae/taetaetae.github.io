@@ -20,11 +20,18 @@ export const SOCIALS = [
   { label: 'RSS', href: '/index.xml' },
 ];
 
+export const PROFILE_URLS = SOCIALS.map(({ href }) => href).filter((href) => href.startsWith('https://'));
+
 export const INTRO_LINK_LABELS = ['LinkedIn', 'Email', 'RSS'];
 
 export const ADSENSE = {
   client: 'ca-pub-5788330009690816',
   slot: '9180895229',
+};
+
+export const VERIFICATION = {
+  google: '',
+  naver: '',
 };
 
 export const ANALYTICS = {

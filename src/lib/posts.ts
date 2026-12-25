@@ -65,10 +65,10 @@ const toPost = (entry: CollectionEntry<'posts'>): Post => {
     categories: [...new Set(entry.data.categories.map((category) => category.toLowerCase()))],
     tags: [...new Set(entry.data.tags)],
     cover,
-    shareImage: cover ?? `/og/${slug}.png`,
+    shareImage: localImage(cover) ? `/og/${slug}.jpg` : `/og/${slug}.png`,
     series: entry.data.series,
     thumbnail: localImage(entry.data.featuredImagePreview) ?? localImage(cover),
-    excerpt: truncate(text, 160),
+    excerpt: entry.data.description ?? truncate(text, 160),
     minutes: Math.max(1, Math.round(text.length / 500)),
     firstParagraphIndented: startsWithIndent(source),
   };

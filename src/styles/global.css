@@ -3,7 +3,7 @@
   --fg: #111111;
   --prose: #2b2b2b;
   --muted: #6e6e6e;
-  --faint: #9a9a9a;
+  --faint: #767676;
   --line: #e8e8e8;
   --surface: #f6f6f5;
   --font-sans: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo',
@@ -20,7 +20,7 @@
   --fg: #f0f0f0;
   --prose: #d6d6d6;
   --muted: #a1a1a1;
-  --faint: #6f6f6f;
+  --faint: #8c8c8c;
   --line: #262626;
   --surface: #151515;
   color-scheme: dark;

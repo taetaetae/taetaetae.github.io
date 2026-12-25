@@ -8,7 +8,7 @@ export async function getStaticPaths() {
   return [
     { params: { slug: 'site' }, props: { title: SITE.description, footer: SITE.author } },
     ...posts
-      .filter((post) => !post.cover)
+      .filter((post) => post.shareImage.endsWith('.png'))
       .map((post) => ({
         params: { slug: post.slug },
         props: { title: post.title, footer: post.dateText.replaceAll('-', '.') },

@@ -1,9 +1,9 @@
 ---
 import { render } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import { COMMENTS, SITE } from '../consts';
+import { COMMENTS, PROFILE_URLS, SITE } from '../consts';
 import { enhanceArticleHtml } from '../lib/html';
-import { responsiveAttributes } from '../lib/images';
+import { SHARE_IMAGE, responsiveAttributes } from '../lib/images';
 import { getPosts, relatedTo, seriesOf, slugify } from '../lib/posts';
 
 export async function getStaticPaths() {
@@ -26,6 +26,8 @@ const nextInSeries = series[seriesIndex + 1];
 const cover = post.cover && responsiveAttributes(post.cover, '(max-width: 760px) calc(100vw - 2.25rem), 720px');
 const { headings } = await render(post.entry);
 const html = enhanceArticleHtml(post.entry.rendered?.html ?? '', post);
+const shareImage = new URL(post.shareImage, SITE.url).href;
+const category = post.categories[0];
 const toc = headings.filter(({ depth }) => depth >= 2 && depth <= 4);
 const url = new URL(post.path, SITE.url).href;
 const shareTargets = [
@@ -33,19 +35,38 @@ const shareTargets = [
   { label: 'Facebook', href: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}` },
   { label: 'LinkedIn', href: `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}` },
 ];
+const breadcrumbs = [
+  { name: '홈', path: '/' },
+  ...(category ? [{ name: category, path: `/categories/${slugify(category)}/` }] : [{ name: '글', path: '/posts/' }]),
+  { name: post.title, path: post.path },
+];
 const jsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'BlogPosting',
-  headline: post.title,
-  description: post.excerpt,
-  datePublished: post.date.toISOString(),
-  dateModified: post.date.toISOString(),
-  mainEntityOfPage: url,
-  inLanguage: 'ko',
-  keywords: post.tags.join(', '),
-  image: [new URL(post.shareImage, SITE.url).href],
-  author: { '@type': 'Person', name: SITE.author, url: SITE.authorUrl },
-  publisher: { '@type': 'Person', name: SITE.author, url: SITE.url },
+  '@graph': [
+    {
+      '@type': 'BlogPosting',
+      headline: post.title,
+      description: post.excerpt,
+      datePublished: post.date.toISOString(),
+      dateModified: post.date.toISOString(),
+      mainEntityOfPage: url,
+      inLanguage: 'ko',
+      keywords: post.tags.join(', '),
+      articleSection: category,
+      image: { '@type': 'ImageObject', url: shareImage, ...SHARE_IMAGE },
+      author: { '@type': 'Person', name: SITE.author, url: SITE.authorUrl, sameAs: PROFILE_URLS },
+      publisher: { '@type': 'Person', name: SITE.author, url: SITE.url },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: breadcrumbs.map(({ name, path }, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name,
+        item: new URL(path, SITE.url).href,
+      })),
+    },
+  ],
 };
 ---
 

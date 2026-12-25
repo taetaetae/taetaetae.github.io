@@ -63,9 +63,25 @@ const insertMidArticleAd = (html: string) => {
 
 const restoreFirstParagraphIndent = (html: string) => html.replace(/^\s*<p>(?!\u3000)/, '<p>\u3000');
 
-export const enhanceArticleHtml = (html: string, { firstParagraphIndented = false } = {}) =>
+const escapeAttribute = (value: string) =>
+  value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+const fillMissingAlt = (html: string, title: string) => {
+  let order = 0;
+  return html.replace(/<img\b[^>]*>/g, (tag) => {
+    order += 1;
+    const fallback = ` alt="${escapeAttribute(`${title} - 이미지 ${order}`)}"`;
+    if (/\salt=""/.test(tag)) return tag.replace(/\salt=""/, fallback);
+    return /\salt=/.test(tag) ? tag : tag.replace(/^<img/, `<img${fallback}`);
+  });
+};
+
+export const enhanceArticleHtml = (html: string, { title = '', firstParagraphIndented = false } = {}) =>
   insertMidArticleAd(
-    openExternalLinksInNewTab(
-      toEmbeds(toFigures(firstParagraphIndented ? restoreFirstParagraphIndent(html) : html)),
+    fillMissingAlt(
+      openExternalLinksInNewTab(
+        toEmbeds(toFigures(firstParagraphIndented ? restoreFirstParagraphIndent(html) : html)),
+      ),
+      title,
     ).replace(/<img\b[^>]*>/g, enhanceImage),
   );

@@ -11,6 +11,7 @@ const posts = defineCollection({
   loader: glob({ base: './content/posts', pattern: '*.md' }),
   schema: z.object({
     title: z.coerce.string(),
+    description: z.string().optional(),
     date: z.coerce.date(),
     categories: stringList,
     tags: stringList,

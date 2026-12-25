@@ -1,7 +1,8 @@
 ---
 import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
 import '../styles/global.css';
-import { ADSENSE, ANALYTICS, SITE, SOCIALS } from '../consts';
+import { ADSENSE, ANALYTICS, SITE, SOCIALS, VERIFICATION } from '../consts';
+import { SHARE_IMAGE } from '../lib/images';
 
 interface Props {
   title?: string;
@@ -40,7 +41,12 @@ const isCurrent = (href: string) => path.startsWith(href);
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <meta name="author" content={SITE.author} />
-    {noindex && <meta name="robots" content="noindex" />}
+    <meta
+      name="robots"
+      content={noindex ? 'noindex' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'}
+    />
+    {VERIFICATION.google && <meta name="google-site-verification" content={VERIFICATION.google} />}
+    {VERIFICATION.naver && <meta name="naver-site-verification" content={VERIFICATION.naver} />}
     <link rel="canonical" href={canonical} />
     <link rel="alternate" type="application/rss+xml" title={SITE.title} href="/index.xml" />
     <link rel="sitemap" href="/sitemap.xml" />
@@ -57,6 +63,9 @@ const isCurrent = (href: string) => path.startsWith(href);
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={absoluteImage} />
+    <meta property="og:image:width" content={String(SHARE_IMAGE.width)} />
+    <meta property="og:image:height" content={String(SHARE_IMAGE.height)} />
+    <meta property="og:image:alt" content={title ?? SITE.title} />
     <meta property="og:locale" content={SITE.locale} />
     <meta property="og:type" content={article ? 'article' : 'website'} />
     {
@@ -100,7 +109,7 @@ const isCurrent = (href: string) => path.startsWith(href);
     <a class="skip-link" href="#main">본문으로 건너뛰기</a>
     <header class="site-header">
       <div class="container bar">
-        <a class="brand" href="/" aria-label={SITE.title}>
+        <a class="brand" href="/">
           <span class="brand-full">{SITE.title}</span>
           <span class="brand-short">{SITE.shortTitle}</span>
         </a>

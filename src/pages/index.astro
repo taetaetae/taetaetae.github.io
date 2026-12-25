@@ -2,18 +2,30 @@
 import Base from '../layouts/Base.astro';
 import PostList from '../components/PostList.astro';
 import { getPosts } from '../lib/posts';
-import { HOME_POST_COUNT, INTRO_LINK_LABELS, SITE, SOCIALS } from '../consts';
+import { HOME_POST_COUNT, INTRO_LINK_LABELS, PROFILE_URLS, SITE, SOCIALS } from '../consts';
 
 const posts = await getPosts();
 const introLinks = SOCIALS.filter(({ label }) => INTRO_LINK_LABELS.includes(label));
+const author = { '@type': 'Person', name: SITE.author, url: SITE.authorUrl, sameAs: PROFILE_URLS };
 const jsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'Blog',
-  name: SITE.title,
-  description: SITE.description,
-  url: SITE.url,
-  inLanguage: 'ko',
-  author: { '@type': 'Person', name: SITE.author, url: SITE.authorUrl },
+  '@graph': [
+    { '@type': 'WebSite', name: SITE.title, url: `${SITE.url}/`, inLanguage: 'ko', description: SITE.description },
+    {
+      '@type': 'Blog',
+      name: SITE.title,
+      description: SITE.description,
+      url: `${SITE.url}/`,
+      inLanguage: 'ko',
+      author,
+      blogPost: posts.slice(0, HOME_POST_COUNT).map((post) => ({
+        '@type': 'BlogPosting',
+        headline: post.title,
+        url: new URL(post.path, SITE.url).href,
+        datePublished: post.date.toISOString(),
+      })),
+    },
+  ],
 };
 ---
 

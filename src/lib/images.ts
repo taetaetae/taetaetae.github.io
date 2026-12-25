@@ -82,20 +82,40 @@ export const imageInfo = (src: string) => manifest.get(normalize(src));
 export const allVariants = () =>
   [...manifest.values()].flatMap((info) => info.variants.map((variant) => ({ info, variant })));
 
-export const renderVariant = async (info: ImageInfo, width: number) => {
-  const original = readFileSync(info.file);
-  const quality = info.animated ? ANIMATED_QUALITY : STILL_QUALITY;
-  const key = createHash('sha1').update(original).update(`${width}:${quality}`).digest('hex');
-  const cached = join(CACHE_DIR, `${key}.webp`);
+const cachedRender = async (original: Buffer, settings: string, render: () => Promise<Buffer>) => {
+  const key = createHash('sha1').update(original).update(settings).digest('hex');
+  const cached = join(CACHE_DIR, key);
   if (existsSync(cached)) return readFileSync(cached);
-  const output = await sharp(original, { animated: info.animated })
-    .rotate()
-    .resize({ width, withoutEnlargement: true })
-    .webp({ quality, effort: 4 })
-    .toBuffer();
+  const output = await render();
   mkdirSync(CACHE_DIR, { recursive: true });
   writeFileSync(cached, output);
   return output;
+};
+
+export const renderVariant = async (info: ImageInfo, width: number) => {
+  const original = readFileSync(info.file);
+  const quality = info.animated ? ANIMATED_QUALITY : STILL_QUALITY;
+  return cachedRender(original, `webp:${width}:${quality}`, () =>
+    sharp(original, { animated: info.animated })
+      .rotate()
+      .resize({ width, withoutEnlargement: true })
+      .webp({ quality, effort: 4 })
+      .toBuffer(),
+  );
+};
+
+export const SHARE_IMAGE = { width: 1200, height: 630 };
+
+export const renderShareImage = async (src: string) => {
+  const original = readFileSync(join(SOURCE_DIR, normalize(src)));
+  return cachedRender(original, `share:${SHARE_IMAGE.width}x${SHARE_IMAGE.height}:82`, () =>
+    sharp(original)
+      .rotate()
+      .resize({ ...SHARE_IMAGE, fit: 'cover' })
+      .flatten({ background: '#ffffff' })
+      .jpeg({ quality: 82, mozjpeg: true })
+      .toBuffer(),
+  );
 };
 
 export const responsiveAttributes = (src: string, sizes: string) => {
