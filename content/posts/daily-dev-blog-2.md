@@ -1,5 +1,6 @@
 ---
 title: 기술블로그 구독서비스 개발 후기 - 2부
+series: "기술블로그 구독서비스 개발 후기"
 date: 2018-08-09 20:37:26
 categories:
   - tech
@@ -12,7 +13,8 @@ images :
 ---
 1부에서는 기술블로그 구독서비스(이하 서비스)를 왜 만들게 되었고 어떤구조로 만들가에 대해 이야기를 해보았다면, 이번 포스팅에서는 만들면서 만나게 된 각종 `트러블슈팅 종합세트(?)`를 하나씩 풀어보고자 한다. <!-- more -->물론 개발을 하면서 아무 문제 없이 잘 되면 당연히 좋겠으나 잘되도 이상한게 개발이라는 세계가 아니던가.
 
-{{< image src="/images/daily-dev-blog-2/why_normal.png" src_l="/images/daily-dev-blog-2/why_normal.png" caption="잘 안되면 문제, 잘 되도 문제 ㅠㅠ 출처 : https://www.clien.net/service/board/park/9111495" >}}
+![잘 안되면 문제, 잘 되도 문제 ㅠㅠ 출처 : https://www.clien.net/service/board/park/9111495](/images/daily-dev-blog-2/why_normal.png)
+잘 안되면 문제, 잘 되도 문제 ㅠㅠ 출처 : https://www.clien.net/service/board/park/9111495
 
 - 1부 : [왜 만들게 되었는가 그리고 어떤 구조로 만들었는가](https://taetaetae.github.io/2018/08/05/daily-dev-blog-1/)
 - 2부 : [문제발생 및 Trouble Shooting](https://taetaetae.github.io/2018/08/09/daily-dev-blog-2/)
@@ -51,7 +53,8 @@ images :
 
 내가 만든 코드는 언제나 내 생각대로`만` 돌아갔으면 하는건 모든 개발자의 마음과 같다.
 
-{{< image src="/images/daily-dev-blog-2/deploy_pray.jpg" src_l="/images/daily-dev-blog-2/deploy_pray.jpg" caption="흔한 IT 종사자들.deploy 출처 : https://9gag.com/gag/a0Yxw4B/operations-team-before-leaving-for-holidays" >}}
+![흔한 IT 종사자들.deploy 출처 : https://9gag.com/gag/a0Yxw4B/operations-team-before-leaving-for-holidays](/images/daily-dev-blog-2/deploy_pray.jpg)
+흔한 IT 종사자들.deploy 출처 : https://9gag.com/gag/a0Yxw4B/operations-team-before-leaving-for-holidays
 
 하지만 그생각도 잠시 언제나 예외는 발생하기 마련. ( 물론 전혀 예외가 발생 안할수도 있으나 만약 발생하지 않았다 할지라도 발생할수 있는 가능성은 염두해둬야 한다. ) 파싱하는 과정에서 제목이 없는글로 온다거나, 가끔 RSS url 응답이 404 또는 503 인 경우가 있었다. 
 > 참고로 필자는 출근이 늦은편이라 아침마다 늦잠을 자곤 했는데 이 서비스를 만들면서 덕분에(?) 9시 에는 메일에 보낼 데이터가 잘 만들어 졌는지, 10시에는 메일이 잘 갔는지 확인을 하다보니 일찍 일어나는 습관이 길러졌다 -ㅁ-
@@ -75,7 +78,8 @@ images :
 우선 처음엔 자체 SMTP 구축을 해서 메일을 보내게 되었다. 메일보낼때 시스템 부하가 발생하면 어쩌지 하는 걱정을 하였지만 그 걱정에 앞서 수신자의 이메일이 `naver.com` 인 경우는 메일이 잘 보내지는데  `google.com` 인 경우에는 스팸으로 메일이 가게 된것이다. 스팸이라... 전혀 생각하지 못한 예외가 발생하였다!
 이 서비스를 만들면서 가장 큰 위기였던것 같다. 우선 자체 SMTP를 구축해서 메일을 보내고 있었기에 어떻게든 설정을 통해 '난 스팸메일을 보내지 않는다'를 알리고 싶었다. 그에 찾아본 키워드로는 DKIM(DomainKeys Identified Mail)과 SPF(Sender Policy Framework)이 있었으나 ... 귀차니즘인건지 열정의 부족인건지 서버에 셋팅하다 포기, 다시 셋팅하다 포기를 몇번을 한지 모른다.
 
-{{< image src="/images/daily-dev-blog-2/i_have_to_live.jpg" src_l="/images/daily-dev-blog-2/i_have_to_live.jpg" caption="가장 큰 위기, 내가 이 서비스를 만들수 있을까? (정치적 메세지는 아닙니다.) 출처 : https://news.sbs.co.kr/news/endPage.do?news_id=N1003101192" >}}
+![가장 큰 위기, 내가 이 서비스를 만들수 있을까? (정치적 메세지는 아닙니다.) 출처 : https://news.sbs.co.kr/news/endPage.do?news_id=N1003101192](/images/daily-dev-blog-2/i_have_to_live.jpg)
+가장 큰 위기, 내가 이 서비스를 만들수 있을까? (정치적 메세지는 아닙니다.) 출처 : https://news.sbs.co.kr/news/endPage.do?news_id=N1003101192
 
 서버설정으로 스팸을 회피하기는 내 실력으론 부족한걸 인지하고, 다른방법으로 Google SMTP서버를 사용해보았더니 놀랍게도 너무 간단하게 스팸으로 발송이 안되고 정상적으로 메일을 발송할수 있었다. 그러나 그 행복(?)도 잠시 `무료`라는 키워드엔 언제나 `제한`이 있기 마련. 계정당 하루 최대 500개밖에 보낼수 없었다. 그렇다면 계정을 여러개 만들면 되는게 아닐까하고 서비스에 적용하기 앞서 계정을 여러개 만들어 테스트를 해보니 실 user당 하루 500개를 넘지 못하는걸 확인할수 있었다. (구글 SMTP를 사용하기 위해서는 항상 본인인증을 하는데 이게 제한 포인트인것같다.) 그럼 결국 Google SMTP도 정답은 아니고... 
 처음 서비스를 만들때 어떠케든 비용이 들지 않는 선에서 만들고 싶었으나 투자하는 시간에 비해 퍼포먼스가 나오지 않아 결국 돈을 지불하고서라도 해야겠다는 마음으로 SMTP 호스팅 업체를 찾다 AWS에 [SES](https://aws.amazon.com/ko/ses/)라는 서비스를 발견하게 된다. 비용은 1,000건당 0.1달라이니 구독자가 1,000명이고 30일을 발송한다고 가정하면 한달에 약 3달라가 드는셈. 원화로 따지면 한달에 3천원인데 나중에는 이 비용조차 줄여볼수 있는 방안을 고려해봐야 겠다. `이는 3부에서 정리해본다.`
@@ -93,9 +97,11 @@ AWS의 도메인을 구입하고 AWS-SES를 통해 스팸을 우회하여 메일
 한달에 사용할수 있는 서버운영 제한시간이 곧 다가온다는 이야기. 이것저것 검색해보니 Free Tier 일 경우 한달간 서버 한대를 24시간 사용하는데만 무료이고 그 이상은 과금이 나간다고 한다. 덕분에 한 3달라 정도 과금이 발생해버렸다. (정리하면, AWS Free Tier를 사용할경우 24시간 서버 운영시 한달에 한대밖에 사용하지 못한다. 서버를 중지했다가 다시 살리는 수고를 하면 여러대를 사용할수도 있긴 하겠다만 구지...)
 해서 몇일간 Elasticsearch에 로깅해둔 데이터는 눈물을 머금고 기존 회원들의 이메일 리스트를 담고있는 sqlite3으로 백업 한 뒤 추가로 받았던 Elasticsearch용 서버는 다시 반납을 하게 되고, 이 데이터를 어찌 볼수 있을까 고민끝에 [tui.chart](https://nhnent.github.io/tui.chart/latest/index.html)를 사용하여 뷰를 만들게 된다. (아 물론, [billboard.js](https://naver.github.io/billboard.js/)도 훌륭하다. 개인 취향차이 같다. ... )
 
-{{< image src="/images/daily-dev-blog-2/kibana.png" src_l="/images/daily-dev-blog-2/kibana.png" caption="오픈소스인 kibana" >}}
+![오픈소스인 kibana](/images/daily-dev-blog-2/kibana.png)
+오픈소스인 kibana
 
-{{< image src="/images/daily-dev-blog-2/log_view.png" src_l="/images/daily-dev-blog-2/log_view.png" caption="직접 만든 뷰, 직접 만들어서인지 더 이뻐보이는건 기분탓이겠지" >}}
+![직접 만든 뷰, 직접 만들어서인지 더 이뻐보이는건 기분탓이겠지](/images/daily-dev-blog-2/log_view.png)
+직접 만든 뷰, 직접 만들어서인지 더 이뻐보이는건 기분탓이겠지
 
 로깅 뷰는 http://daily-devblog.com/log/view 에서 확인이 가능하다. (최근 일주일의 데이터) 이번에 로깅 뷰를 만들면서 느낀거지만 kibana는 정말 좋은 오픈소스 툴인것 같다. 데이터 양이 많으면 자동으로 군집화(?)해서 보여주고... 이런게 스크립트단에서 처리를 하려면 엄청 복잡... 다시한번 ElasticStack을 찬양하며...
 
@@ -105,9 +111,11 @@ AWS의 도메인을 구입하고 AWS-SES를 통해 스팸을 우회하여 메일
 앞서 메일 보낼 데이터를 만드는 job과 메일을 보내는 job을 나눠서 메일을 보다 빠르게 발송할수 있었는데, 보내야 하는 사람이 많아지다 보니 그만큼 속도가 늦게 보내지는것이였다. 즉, 메일 보낼 사람의 메일이 구독 신청을 빨리해서 메일링 리스트 앞에 있다면 10시 부근에 받는데 최근에 구독 신청을 해서(늦게 구독 신청을 해서) 메일링 리스트의 뒷부분에 있다면 앞사람 다 보내고 받아야 하는 이슈가 있었다. 다시말하면 순차적으로 메일을 보내다보니 사람이 많아질수록 그만큼 늦게 받는 사람이 발생할수 있다는 것.
 이 문제는 간단히 스레드를 활용해서 해결할수 있었다. 테스트하면서 캡쳐해둔게 있는데 첫번째 스크린샷은 한사람에게 메일을 그냥 10번 반복해서 보냈고 두번째 스크린샷은 스레드를 활용해서 보내보았다. 확실히 스레드를 활용하니 속도가 빠른걸 확인할수 있었다. 
 
-{{< image src="/images/daily-dev-blog-2/thread_mail_test_1.jpg" src_l="/images/daily-dev-blog-2/thread_mail_test_1.jpg" caption="순차적으로 발송했을 경우 : 약 30초 소요" >}}
+![순차적으로 발송했을 경우 : 약 30초 소요](/images/daily-dev-blog-2/thread_mail_test_1.jpg)
+순차적으로 발송했을 경우 : 약 30초 소요
 
-{{< image src="/images/daily-dev-blog-2/thread_mail_test_2.jpg" src_l="/images/daily-dev-blog-2/thread_mail_test_2.jpg" caption="스레드를 활용했을 경우 : 거의 1초 내외" >}}
+![스레드를 활용했을 경우 : 거의 1초 내외](/images/daily-dev-blog-2/thread_mail_test_2.jpg)
+스레드를 활용했을 경우 : 거의 1초 내외
 
 물론 AWS-SES에서 처리하는 메일발송 시간에 따라 달라지겠지만 실제로 스레드를 활용한 메일을 전부 열어보면 거의 동시에 온것을 확인할수 있었다. (구독자가 500명이 되었을때 확인해본 결과 1초 이내에 AWS-SES로 메일을 보낼수 있도록 처리한것을 확인할수 있었다. )
 

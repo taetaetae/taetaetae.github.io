@@ -1,5 +1,6 @@
 ---
 title: 초간단 API서버 만들기 - 2부 (Python + Flask + Nginx)
+series: "초간단 API서버 만들기"
 date: 2018-07-01 02:00:00
 categories:
   - tech

@@ -26,8 +26,8 @@ images :
 ## 상황파악부터
 손자병법에는 지피지기 백전불태 라는 말이 있다. 그만큼 현 상황을 잘 알아야 대응을 잘할수 있다는것. 필자가 운영하는 서비스는 PG(Payment Gateway) 서비스로 쇼핑몰같은 온/오프라인 사업자와 실제 카드사와의 중간 역활을 해주고 있다. 이를테면 사용자가 `생수를 10,000원에 XX카드로 구매해줘` 라고 요청이 오면 그 정보를 다시 형식에 맞춰 카드사로 전달하여 사용자가 물건을 구매할수 있도록 해준다.
 
-{{< image src="/images/anomaly-detection/pg.png" src_l="/images/anomaly-detection/pg.png" caption="PG서비스 : 쇼핑몰과 카드사의 중간에서 릴레이 해주는 역활이라 보면된다." >}}
-
+![PG서비스 : 쇼핑몰과 카드사의 중간에서 릴레이 해주는 역활이라 보면된다.](/images/anomaly-detection/pg.png)
+PG서비스 : 쇼핑몰과 카드사의 중간에서 릴레이 해주는 역활이라 보면된다.
 
 ## 요구사항 및 과거 데이터 분석
 서비스를 운영해보니 감지하기 어려운 상황들이 있었다. 
@@ -36,11 +36,13 @@ images :
 
 이를 분석하기위해 기존의 트래픽/데이터를 분석해봐야 했다.
 
-{{< image src="/images/anomaly-detection/trade_count.png" src_l="/images/anomaly-detection/trade_count.png" caption="결제건수 Kibana Visualize, 기영이 패턴" >}}
+![결제건수 Kibana Visualize, 기영이 패턴](/images/anomaly-detection/trade_count.png)
+결제건수 Kibana Visualize, 기영이 패턴
 
 위 그래프는 결제데이터 카운트 인데 어느정도 패턴을 찾을수 있다.
 
-{{< image src="/images/anomaly-detection/error_count.png" src_l="/images/anomaly-detection/error_count.png" caption="에러건수 Kibana Visualize, 악어 패턴..(무리수..)" >}}
+![에러건수 Kibana Visualize, 악어 패턴..(무리수..)](/images/anomaly-detection/error_count.png)
+에러건수 Kibana Visualize, 악어 패턴..(무리수..)
 
 위 그래프는 에러카운트 인데 일정한 패턴 속에서 어느 지점에서는 튀는것을 확인할수 있다. (빨간색 영역) 그렇다면 어떤 방법으로 장애상황보다 앞서서 감지를 할수 있을까? ( 장애 : 어떠한 내/외부 요인으로 인해 정상적인 서비스가 되지 않는 상태 )
 
@@ -51,7 +53,8 @@ images :
 ## 지난 데이터와 비교하기
 일주일 기준으로 지난 일주일과의 데이터를 비교해보는 방법또한 있다. 간단하게 설명하면 이번주 월요일 10시의 데이터와 지난주 월요일 10시의 데이터의 차이를 비교해보는 방법이다. 키바나에서 클릭 몇번만으로 시각화를 도와주는 Visualize 기능을 통해 지난 일주일과 이번주를 비교해보면 아래 그래프처럼 표현이 가능하다.
 
-{{< image src="/images/anomaly-detection/visualize.png" src_l="/images/anomaly-detection/visualize.png" caption="일주일 전 데이터와 단순 비교" >}}
+![일주일 전 데이터와 단순 비교](/images/anomaly-detection/visualize.png)
+일주일 전 데이터와 단순 비교
 
 이 경우도 지난주 상황과 이번주 상황이 다른 경우에는 원하는 비교 항목 외에 다른 요인이 추가되기 때문에 원하는 비교를 할수가 없고 위에서 수동으로 설정하는 방법과 별반 다를바 없을것으로 생각된다.
 
@@ -143,7 +146,8 @@ if check_datetime_count > forecast_max_count :
 ```
 이런 python script를 jenkins 를 활용하여 1시간에 한번씩 실행될수있도록 구성해 두고 문제가 발생할때는 아래처럼 메일로 알림을 받는다.
 
-{{< image src="/images/anomaly-detection/forecast_graph.png" src_l="/images/anomaly-detection/forecast_graph.png" caption="예측결과" >}}
+![예측결과](/images/anomaly-detection/forecast_graph.png)
+예측결과
 
 위 그래프를 분석하면 다음과 같다.
  - 검정색 점 : 실제 데이터

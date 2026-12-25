@@ -22,7 +22,8 @@ Desktop 및 스마트폰의 대중화로 다양한 OS와 브라우저들을 사�
 백문이 불여일타(?)라 했던가, 우선 http://www.useragentstring.com 를 들어가보자. 그러면 자신의 OS 및 브라우저 등 정보를 파싱해서 보여주는데 [위키백과](https://en.wikipedia.org/wiki/User_agent)에 따르면 '사용자를 대신하여 일을 수행하는 소프트웨어 에이전트'라고 한다. 즉, UA만 알아도 어떤 기기/브라우저를 사용하는지 알 수 있다는것. 
 [mozilla](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/User-Agent)에 가보면 스팩 등 다양한 UA를 볼수가 있는데 특히 맨 아래보면 기기/브라우저별로 지원정보가 나와있다. 여기서도 보면 모든 모바일 삼성 브라우저를 제외하고는 전부 지원이 되는걸 확인할수 있다.
 
-{{< image src="/images/apache-access-log-user-agent/browser_compatibility.png" src_l="/images/apache-access-log-user-agent/browser_compatibility.png" caption="출처 : developer.mozilla.org" >}}
+![출처 : developer.mozilla.org](/images/apache-access-log-user-agent/browser_compatibility.png)
+출처 : developer.mozilla.org
 
 ## 기존의 방법
 그럼 어떻게 내 서버에 들어온 사용자들의 UA를 확인할 수 있을까? (앞서 Apache를 웹서버로 운영한다고 했으니) Apache access log 에는 Apache에서 제공해주는 모듈을 이용해 접속한 클라이언트의 정보가 남겨지곤 한다. 그렇다면 이 access log를 리눅스 명령어든 엑셀로 뽑아서든지 활용해서 정규식으로 포맷팅 하고 그 결과를 다시 그룹화 시키면 얼추 원하는 데이터를 추출해 낼수 있다. ( 버거형들이 만들어둔 정규식을 가져다 사용할수도 있겠다. https://regexr.com/?37l4e )
@@ -32,7 +33,8 @@ Desktop 및 스마트폰의 대중화로 다양한 OS와 브라우저들을 사�
 실시간 데이터를 모니터링 하는데에는 다양한 오픈소스와 다양한 툴이 있겠지만 경험이 부족한건지 아직까진 ElasticStack 만한걸 못본것 같다. 간단하게 설명을 하면 access log 를 사용하지 않고 front단에서 javascript 로 UA를 구한다음 이러한 정보를 받을수 있는 API를 만들어 그쪽으로 보내면 서버에서 해당 UA를 분석해서 카프카로 보내고 ..!@#$%^blabla...
 ^^; 그림으로 보자.
 
-{{< image src="/images/apache-access-log-user-agent/user_agent_method_1.png" src_l="/images/apache-access-log-user-agent/user_agent_method_1.png" caption="좀더 나은 방법" >}}
+![좀더 나은 방법](/images/apache-access-log-user-agent/user_agent_method_1.png)
+좀더 나은 방법
 
 front단에서는 `navigator.userAgent`를 활용하여 UA를 구할수 있었고, API에서는 UA를 받고 파싱을 하는데 관련 코드는 다음과 같이 작성하였다.
 ```java
@@ -104,7 +106,8 @@ Logstash 에는 UA를 파싱해주는 filter plugin 이 있다고 한다. ([링�
 
 물론 글보다는 그림설명이 더 빠르니 전체적인 흐름을 그림으로 보자.
 
-{{< image src="/images/apache-access-log-user-agent/user_agent_method_2.png" src_l="/images/apache-access-log-user-agent/user_agent_method_2.png" caption="좀더 우아한 방법" >}}
+![좀더 우아한 방법](/images/apache-access-log-user-agent/user_agent_method_2.png)
+좀더 우아한 방법
 
 ① front 단에서 javascript로 UA를 구하고 ② 별도로 만든 API에 데이터를 전송한뒤 ③ API에서는 이를 또 파싱하는 작업을 logstash 의 `user-agent filter plugin`으로 깔끔하게 해결할 수 있었다. 
 우선 apache에서 access log format 은 다음과 같고
@@ -180,16 +183,18 @@ output {
 또한 logstash에서 파싱해주는 정보를 조금 다듬기 위해 `mutate` filter 를 사용해서 필드를 조합/수정 하였다.
 위처럼 적용을 하고 한두시간 수집을 해보니 Elasticsearch에 아래와 같은 도큐먼트가 생성이 된것을 확인할수 있었다.
 
-{{< image src="/images/apache-access-log-user-agent/user_agent_elasticsearch_document.jpg" src_l="/images/apache-access-log-user-agent/user_agent_elasticsearch_document.jpg" caption="이 얼마나 우아한가..." >}}
+![이 얼마나 우아한가...](/images/apache-access-log-user-agent/user_agent_elasticsearch_document.jpg)
+이 얼마나 우아한가...
 
 이 정보들을 잘 조합해서 Kibana에서 보면 다음과 같이 볼수 있다.
 
-{{< image src="/images/apache-access-log-user-agent/kibana_1.png" src_l="/images/apache-access-log-user-agent/kibana_1.png" caption="user-agent 아 모바일 에서도 안드로이드 7.0에서 많이 들어오는구나!" >}}
+![user-agent 아 모바일 에서도 안드로이드 7.0에서 많이 들어오는구나!](/images/apache-access-log-user-agent/kibana_1.png)
+user-agent 아 모바일 에서도 안드로이드 7.0에서 많이 들어오는구나!
 
 UA는 아니지만 기왕 한김에 Access log의 uri를 분석해보면 아래처럼 볼수도 있겠다.
 
-{{< image src="/images/apache-access-log-user-agent/kibana_2.png" src_l="/images/apache-access-log-user-agent/kibana_2.png" caption="외부에서 막 찔러 대는구나ㅠ 시스템에 영향줄 정도면 막아야지!" >}}
-
+![외부에서 막 찔러 대는구나ㅠ 시스템에 영향줄 정도면 막아야지!](/images/apache-access-log-user-agent/kibana_2.png)
+외부에서 막 찔러 대는구나ㅠ 시스템에 영향줄 정도면 막아야지!
 
 ## 마치며
 사실 logstash filter plugin을 작성하면서 뭔가 if-else로 분기처리한게 아쉽긴 하지만 만족할만한 결과를 얻을수 있어서 다행이라고 생각하고, 역시 데이터를 raw형태로 보는것보다 시각화해서 보는게 훨씬더 이해도를 높일수 있다는걸 다시금 실감할수 있었던 좋은 시간이였다. 

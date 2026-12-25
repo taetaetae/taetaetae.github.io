@@ -12,7 +12,8 @@ url : /2018/12/02/python-buffer/
 ---
 필자가 운영하고 있는 [Daily Dev Blog](http://daily-devblog.com) 라는 서비스는 매일 동일한 시간에 주기적으로 데이터를 크롤링 하고 사용자에게 메일을 발송하는 일련의 작업을 수행하고 있다. 헌데 예상하지 못한 부분에서 예외가 발생하게 되면 어떤경우는 메일 발송을 못한다거나 기존에 발송했던 데이터를 다시 보내는 등 정상적이지 못한 상황을 맞이하게 된다.<!-- more -->
 
-{{< image src="/images/python-buffer/ddb_duplication.png" src_l="/images/python-buffer/ddb_duplication.png" caption="메일이 하루라도 잘못오면 여기저기서 연락이 온다. 감사한 분들..." >}}
+![메일이 하루라도 잘못오면 여기저기서 연락이 온다. 감사한 분들...](/images/python-buffer/ddb_duplication.png)
+메일이 하루라도 잘못오면 여기저기서 연락이 온다. 감사한 분들...
 
 이런저런 바쁜일들로 차일피일 미루다 마침 여유가 생겨 기존에는 Crontab 스케쥴로 파이썬 스크립트를 실행하던 것에서 Jenkins로 옮기는 작업을 했다. 젠킨스가 스케쥴링을 해주고 실행이력을 보여주며, 실시간으로 스크립트가 돌아가는걸 볼수 있을것 같다는 기대감에서이다. 위에서 이야기 했던 예외상황을 보다 빠르고 편하게 실시간으로 디버깅을 하기 위해서가 가장 컸다.
 
@@ -40,15 +41,16 @@ for second in range(0,5) :
 print('end')
 ```
 
-{{< image src="/images/python-buffer/before.gif" src_l="/images/python-buffer/before.gif" caption="스크립트가 다 끝나서야 출력을 볼수 있다ㅠ 실시간으로 디버깅이 어렵다." >}}
-
+![스크립트가 다 끝나서야 출력을 볼수 있다ㅠ 실시간으로 디버깅이 어렵다.](/images/python-buffer/before.gif)
+스크립트가 다 끝나서야 출력을 볼수 있다ㅠ 실시간으로 디버깅이 어렵다.
 
 ## 그럼 어떻게 해야할까?
 개발을 하면서 만나는 대부분의 문제들은 누군가 과거에 경험했던 문제였고, 이미 해결된 문제일 확률이 상당히 높은것들이 많다. 이번에도 역시, 갓 스택 오버플로우 : https://stackoverflow.com/questions/107705/disable-output-buffering
 
 위 링크에서 알려준것처럼 해보면 다음과 같이 로그가 출력되는대로 젠킨스에서 볼수 있게 된다.
 
-{{< image src="/images/python-buffer/after.gif" src_l="/images/python-buffer/after.gif" caption="콘솔환경에서의 디버깅은 로깅이 최고!" >}}
+![콘솔환경에서의 디버깅은 로깅이 최고!](/images/python-buffer/after.gif)
+콘솔환경에서의 디버깅은 로깅이 최고!
 
 정리해보면 다음과 같은 방법이 있겠다.
 1. `Execute Python script` 을 활용하여 Jenkins 에 직접 코드를 작성하는 경우 

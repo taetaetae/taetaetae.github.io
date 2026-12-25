@@ -68,21 +68,19 @@ public String home(@ReqeustBody Student student) {
 ## Spring command 객체
 컨트롤러에서 파라미터로 받은 정보에 대해서는 view 에서 바로 사용이 가능하다. 예로 들어 아래그림처럼 이렇게 컨트롤러가 구성되어있고
 
-{{< image src="/images/spring-parameter/spring-parameter-1.jpg" src_l="/images/spring-parameter/spring-parameter-1.jpg" >}}
-
+![](/images/spring-parameter/spring-parameter-1.jpg)
 
 이렇게 모델이 구성되어있을때 
 
-{{< image src="/images/spring-parameter/spring-parameter-2.jpg" src_l="/images/spring-parameter/spring-parameter-2.jpg" >}}
+![](/images/spring-parameter/spring-parameter-2.jpg)
 
 view 에서 이런식으로 구성되어있다고 가정해보자. 
 
-{{< image src="/images/spring-parameter/spring-parameter-3.jpg" src_l="/images/spring-parameter/spring-parameter-3.jpg" >}}
+![](/images/spring-parameter/spring-parameter-3.jpg)
 
 이때 `/student?name=taetaetae&age=32&address=green-factory`로 호출을 해보면 구지 Model에 값을 셋팅해주지 않아도 다음과 같이 정보를 읽을수 있게 된다. 
 
-{{< image src="/images/spring-parameter/spring-parameter-4.jpg" src_l="/images/spring-parameter/spring-parameter-4.jpg" >}}
-
+![](/images/spring-parameter/spring-parameter-4.jpg)
 
 ## 마치며
 스프링에서 파라미터를 받는 방법은 상당히 다양하다. 이게 정답이다 정의할수 없을정도로. 상황에 따라 맞는 방법으로 파라미터를 받아야 하겠고, 각 방법에 장/단점을 최대한 살려서 좀더 깔끔한 코드를 작성할수 있어야 하겠다.

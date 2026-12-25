@@ -15,7 +15,8 @@ images :
 
 API를 개발하고 제공하기 위해서는 그에 해당하는 API 명세를 작성해서 사용하는 곳에 전달하게 된다. 어떤 URL에 어떤 파라미터를 사용해서 어떻게 요청을 하면 어떤 결과를 응답으로 내려주는지에 대한 관련 정보들. 이러한 "API 문서" 를 제공하는 방식은 상황에 따라 다양한 방법으로 사용되곤 한다. <!--more -->
 
-{{< image src="/images/spring-rest-docs-in-spring-boot/api-document.jpg" caption="API 코드와 해당 문서의 동기화가 자동으로 되어야 조금 편해질것 같다는 생각이 들었다. <br>출처 : https://dribbble.com/shots/3386291-API-Documentation" width="50%" >}}
+![API 코드와 해당 문서의 동기화가 자동으로 되어야 조금 편해질것 같다는 생각이 들었다.](/images/spring-rest-docs-in-spring-boot/api-document.jpg)
+API 코드와 해당 문서의 동기화가 자동으로 되어야 조금 편해질것 같다는 생각이 들었다. <br>출처 : https://dribbble.com/shots/3386291-API-Documentation
 
 필자는 주로 "위키"(또는 일반 문서)를 활용해서 전달하곤 했었는데 API의 형태가 달라질 때마다 해당 위키를 수정해야만 하는 번거로움이 있었다. API 수정하면 위키도 수정하고. 깜박하고 위키 수정을 안하게 될 경우 왜 API 명세가 다르냐는 문의가... 그러다 알게된 Spring Rest Docs. (아무리 좋은 기술, 좋은 툴 이라 해도 실제로 본인이 필요로 하고 사용을 해야하는 이유가 생길때 비로소 빛을 발하는것 같은 느낌이다.)
 > 이 포스팅에서는 swegger 와 비교하는 내용은 제외할까 한다. 워낙 유명한 두 양대 산맥(?)이라 검색해보면 각각의 장단점이 자세히 나와있기에...
@@ -190,11 +191,13 @@ mvn install
 
 그러면 target/generated-docs 하위에 index.html 파일이 생성된 것을 확인할 수 있다.
 
-{{< image src="/images/spring-rest-docs-in-spring-boot/index_html.jpg" caption="생성된것을 볼 수 있고 자동으로 만들어진 snippets들도 볼 수 있다." width="30%" >}}
+![생성된것을 볼 수 있고 자동으로 만들어진 snippets들도 볼 수 있다.](/images/spring-rest-docs-in-spring-boot/index_html.jpg)
+생성된것을 볼 수 있고 자동으로 만들어진 snippets들도 볼 수 있다.
 
 이 파일을 열어보면 다음처럼 이쁘게 문서가 작성된 것을 확인할 수 있다.
 
-{{< image src="/images/spring-rest-docs-in-spring-boot/docs.jpg" caption="얼마든지 입맛에 맞게 수정이 가능하다." width="80%" >}}
+![얼마든지 입맛에 맞게 수정이 가능하다.](/images/spring-rest-docs-in-spring-boot/docs.jpg)
+얼마든지 입맛에 맞게 수정이 가능하다.
 
 그러면 이 파일을 어떻게 사용하는 곳에 제공할 수 있을까? html 만 따로 전달해야 할까? 메이븐 플러그인 중 "maven-resources-plugin"을 활용하여 API서버를 띄우면 외부에서 URL 로 접근할 수 있도록 설정해보자.
 ```xml

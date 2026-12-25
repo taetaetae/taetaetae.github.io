@@ -21,7 +21,8 @@ images :
 
 이번 포스팅에서는 스프링 부트와 메이븐을 활용해서 하나의 프로젝트(컴포넌트)에서 여러 모듈을 관리할 수 있는 [Spring Multi Module](https://spring.io/guides/gs/multi-module/)을 셋팅하는 방법에 대해 알아보고자 한다. 필자도 셋팅하기 전에는 "그냥 하면 되는거 아니야?"라며 우습게 보다 아주 사소한 부분들에서 엄청난 삽질을 해서 그런지 꼭 포스팅으로 남겨놔야 겠다고 다짐했고 이렇게 정리를 할 수 있게 되어서 다행이라 생각한다.
 
-{{< image src="/images/spring-boot-maven-multi-module/team_structure.png" caption="어쩌면 우리가 있는 팀도 멀티모듈이 아닐까? <br>출처 : https://bcho.tistory.com/813" width="80%" >}}
+![어쩌면 우리가 있는 팀도 멀티모듈이 아닐까?](/images/spring-boot-maven-multi-module/team_structure.png)
+어쩌면 우리가 있는 팀도 멀티모듈이 아닐까? <br>출처 : https://bcho.tistory.com/813
 
 ## 왜 멀티모듈로 셋팅할까?
 위에서 예시로 이야기 한것처럼 현재 우리가 셋팅해야할 모듈은 크게 두가지 이다.
@@ -49,10 +50,13 @@ images :
 
 우선 IDE의 힘을 빌려 하나의 스프링 부트 프로젝트를 생성해본다.
 
-{{< image src="/images/spring-boot-maven-multi-module/spring_boot_init.jpg" caption="다음 > 다음 > 다음" width="80%" >}}
+![다음 > 다음 > 다음](/images/spring-boot-maven-multi-module/spring_boot_init.jpg)
+다음 > 다음 > 다음
 
 그 다음 만든 프로젝트에서 우클릭 후 새로운 모듈을 선택. Maven 모듈을 선택하고 적당한 이름을 적어준다.
-{{< image src="/images/spring-boot-maven-multi-module/new_module.jpg" caption="다음 > 다음 > 다음 222" width="80%" >}}
+
+![다음 > 다음 > 다음 222](/images/spring-boot-maven-multi-module/new_module.jpg)
+다음 > 다음 > 다음 222
 
 "API", "Batch", "Core" 라는 모듈을 추가하고 실제 모듈이 되는 "API", "Batch"에 `parent` 와 `dependencies` 을 설정해주자. 그렇게 하고 각 Pom.xml을 보면 아래와 같다. ("API" 모듈에 대해서만 집중적으로 이야기 하려 한다. "Batch" 모듈도 동일한 형식으로 작성하기 때문.)
 

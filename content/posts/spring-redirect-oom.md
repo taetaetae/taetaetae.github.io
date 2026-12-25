@@ -82,26 +82,26 @@ public class HelloWorldConfiguration {
 1. nGrinder
   nGrinder의 기본 스크립트에서 url만 해당 서버로 호출되도록 바꿔주고 총 가상 사용자는 2,000으로 시간은 5분으로 설정후에 테스트 시작을 하였더니 다음과 같은 그래프를 볼수 있었다.
 
-  {{< image src="/images/spring-redirect-oom/test1-ngrinder.jpg"  caption="" width="100%" >}}
+![](/images/spring-redirect-oom/test1-ngrinder.jpg)
 
   TPS가 불안정해지다가 어느시점부터 낮아지는것을 확인할 수 있다. 이게 서비스 였다면 사용자가 접속하는데 불편을 느꼈을꺼라 추측을 해본다. 또한 아주 간단한 random string 을 리턴하는 페이지 임에도 불구하고 에러 응답이 적지 않은것을 확인할 수 있었다.
 
 2. pinpoint
   메모리 상태는 어떤지 확인하기 위해 pinpoint를 확인해보면 다음과 같은 그래프를 볼수 있었다.
 
-  {{< image src="/images/spring-redirect-oom/test1-pinpoint.jpg"  caption="" width="100%" >}}
+![](/images/spring-redirect-oom/test1-pinpoint.jpg)
 
   보기만해도 심장이 벌렁벌렁(?) 뛸 정도로 무서운 그림이다. 실제로 서비스에 (이정도까진 아니였지만) 비슷한 상황이 발생했었다. 메모리가 테스트를 점점 하면 할수록 올라가다가 fullGC가 발생하더니 대나무 숲에 있는 대나무마냥 fullGC가 빼곡히 발생하였다. (이러니... 페이지 접근에 지연이 생긴것 같다.)
 
 3. Heap dump
   그럼 실제로 메모리는 어떤 상태였고 어디서 메모리를 많이 사용하고(점유하고) 있는지를 확인하기 위해 Heap dump를 생성해 보았다. 힙덤프 분석하는데 잘 알려진 [Memory Analyzer (MAT)](https://www.eclipse.org/mat/)를 다운받고 해당 프로세스의 힙덤프를 생성한다음 분석을 해봤더니 아래와 같은 화면을 볼 수 있었다.
 
-  {{< image src="/images/spring-redirect-oom/test1-dump1.jpg" caption="" width="100%" >}}  
+![](/images/spring-redirect-oom/test1-dump1.jpg)
 
   힙덤프 파일을 열자마자 (저 문제 있어요~ 도와주세요 하듯) 뭔가 많이 점유하고 있는것처럼 보이는 파이그래프가 Overview에 보였다. Reports 영역에 있는 Leak Suspects를 확인해보니 아래 경로에서 많이 사용하는 것을 확인할 수 있었다.
   > java.util.concurrent.ConcurrentHashMap$Node
   
-  {{< image src="/images/spring-redirect-oom/test1-dump2.jpg" caption="" width="100%" >}}
+![](/images/spring-redirect-oom/test1-dump2.jpg)
 
   이 툴에서는 OQL이라고 힙덤프에 있는 데이터를 일반 SQL처럼 쿼리처럼 볼수 있었다. 그래서 아래처럼 쿼리를 작성해서 봤더니 결과만 봐도 어디서 메모리를 점유하고 있는지 한눈에 볼수 있었다
   ```sql
@@ -110,7 +110,7 @@ public class HelloWorldConfiguration {
   WHERE ((o.key != null) and (o.key.toString().indexOf("org.springframework.web.servlet.view.RedirectView_redirect") = 0))
   ```
 
-  {{< image src="/images/spring-redirect-oom/test1-dump3.jpg" caption="" width="100%" >}}
+![](/images/spring-redirect-oom/test1-dump3.jpg)
 
   무작위로 만들어진 url에 대한 정보를 캐시하고 있는 듯한 결과였다.
 
@@ -168,31 +168,30 @@ public class TestController {
 
 1. nGrinder
   위해서 했던 방법과 동일한 가상 사용자 수와 동일한 시간으로 테스트를 해보니 다음과 같은 그래프를 볼수 있었다.
-  {{< image src="/images/spring-redirect-oom/test2-ngrinder.jpg" caption="" width="100%" >}}
+
+![](/images/spring-redirect-oom/test2-ngrinder.jpg)
 
   위에서 봤던 들쭉날쭉 그래프보다 훨씬 더 안정적인것을 볼 수 있었고, 에러도 단 한건도 없이 훨씬 높은 TPS를 끝까지 일정하게 유지하는 모습을 볼수 있었다. (로직상 에러가 나는게 이상한... 아니 안나야 정상이다.) 
 
 2. pinpoint
   TPS가 안정적이였기 때문에 메모리의 상태를 안봐도 되겠지만 비교의 목적이 있기 때문에 pinpoint 의 그래프를 한번 보자.
 
-  {{< image src="/images/spring-redirect-oom/test2-pinpoint.jpg" caption="" width="100%" >}}
+![](/images/spring-redirect-oom/test2-pinpoint.jpg)
 
   nGrinder로 테스트하는 시점만 잠깐 메모리가 올라가다가 다시 내려오고 전에 있었던 fullGC도 없고 위에서 테스트 했던 그래프 보다는 안정적인 그래프라고 볼수 있었다.
 
 3. Heap dump
   메모리가 안정적이였지만 혹시 pinpoint에서 잘못 집계하거나 그래프만 보고 맹신할수 없었기 때문에 이번에도 Heap dump를 생성해 보았다.
 
-  {{< image src="/images/spring-redirect-oom/test1-dump2.jpg" caption="" width="100%" >}}
+![](/images/spring-redirect-oom/test1-dump2.jpg)
 
   일단 점유하고 있는 메모리의 크기가 약 10분의 1정도로 줄어든것을 확인할수 있었고, 위에서 했던 OQL을 이용한 메모리 점유를 확인해봐도 기존에 있던 `RedirectView_redirect`관련 데이터가 아예 없음을 확인할 수 있었다.
 
-  {{< image src="/images/spring-redirect-oom/test2-dump2.jpg" caption="" width="100%" >}}
-
+![](/images/spring-redirect-oom/test2-dump2.jpg)
 
 코드 몇줄 변경한것밖에 없는데 같은 테스트 환경에서 확연히 좋아진것을 확인할 수 있다. (뿌듯) 전체적으로 다시 비교를 해보면 아래와 같이 이쁜(?) 변화를 볼수가 있다.
 
-{{< image src="/images/spring-redirect-oom/test-diff.jpg" caption="" width="100%" >}}
-
+![](/images/spring-redirect-oom/test-diff.jpg)
 
 ## 마치며
 평소에 자주 사용하던 방식인데 성능적으로 자칫 치명적인 결과를 가져올수 있다고 하여 재현을 안해볼수가 없었다. 만약 악의적으로 url뒤에 무작위 문자열을 더해서 ddos공격을 했더라면? 얼마 안가서 서버가 터졌을지도 모른다.

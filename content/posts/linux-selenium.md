@@ -66,9 +66,9 @@ driver.find_element_by_class_name('_loginLink').click()
 ...생략
 ```
 그리고 실행을 해보면 작동이 잘~ 된다.
-{{< image src="/images/linux-selenium/result.png" src_l="/images/linux-selenium/result.png" caption="selenium + python 으로 자동작성된 밴드 글" >}}
 
-
+![selenium + python 으로 자동작성된 밴드 글](/images/linux-selenium/result.png)
+selenium + python 으로 자동작성된 밴드 글
 
 ## 마치며
 `selenium` 에 대해 찾아보면 거의 윈도우 환경에서 돌아가는것들에 대한 포스팅이 많았다. 난 리눅스 환경에서 스케쥴러(젠킨스 같은)를 통해 자동으로 화면없이 작동시키고 싶었는데 아무리 찾아봐도 + 삽질해도 잘 안되었다. 결국 사내에도 나같은 삽질을 하신 분을 찾고 묻고 물어 `크롬드라이버`만 있어야 하는것이 아니라 `크롬앱`또한 있어야 동작을 한다는것을 알게 되었다.

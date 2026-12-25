@@ -23,11 +23,15 @@ images :
 ## Apache ( https://httpd.apache.org/ )
 우리나라에서 웹어플리케이션을 개발하는 사람들은 한번쯤은 들어봤을 `Apache`. 국내 일반적인 기업에서 웹서버의 표준으로 자리잡았다고 해도 과언이 아닐것 같다. Client에서 요청을 받으면 MPM (Multi Processing Module : 다중처리모듈) 이라는 방식으로 처리를 하는데 대표적으로는 Prefork와 Worker방식이 있다. 간단하게 어떤식으로 처리하는지 알고 넘어가자.
 - Prefork MPM
-{{< image src="/images/apache-vs-nginx/prefork.gif" src_l="/images/apache-vs-nginx/prefork.gif" caption="Prefork MPM, http://old.zope.org/Members/ike/Apache2/osx/configure_html" >}}
+
+![Prefork MPM, http://old.zope.org/Members/ike/Apache2/osx/configure_html](/images/apache-vs-nginx/prefork.gif)
+Prefork MPM, http://old.zope.org/Members/ike/Apache2/osx/configure_html
 
 실행중인 프로세스를 복제되어 처리가 된다. 각 프로세스는 한번에 한 연결만 처리하고 요청량이 많아질수록 프로세스는 증가하지만 복제시 메모리영역까지 복제되어 동작하므로 프로세스간 메모리 공유가 없어 안정적이라 볼수 있다.
 - Worker MPM
-{{< image src="/images/apache-vs-nginx/worker.gif" src_l="/images/apache-vs-nginx/worker.gif" caption="Worker MPM, http://old.zope.org/Members/ike/Apache2/osx/configure_html" >}}
+
+![Worker MPM, http://old.zope.org/Members/ike/Apache2/osx/configure_html](/images/apache-vs-nginx/worker.gif)
+Worker MPM, http://old.zope.org/Members/ike/Apache2/osx/configure_html
 
 Prefork 동작방식이 1개의 프로세스가 1개의 스레드로 처리가 되었다면 Worker 동작방식은 1개의 프로세스가 각각 여러 쓰레드를 사용하게 된다. 쓰레드간의 메모리를 공유하며 PreFork방식보다 메모리를 덜 사용하는 장점이 있다.
 
@@ -36,12 +40,14 @@ Prefork 동작방식이 1개의 프로세스가 1개의 스레드로 처리가 �
 ## Nginx ( https://nginx.org/en/ )
 Nginx에 대해 살펴보기 전에 [구글 트랜드](https://trends.google.co.kr)를 활용하여 Nginx에 대한 관심이 어느정도인지를 보고 넘어가자.
 
-{{< image src="/images/apache-vs-nginx/google-trand.png" src_l="/images/apache-vs-nginx/google-trand.png" caption="최근 5년간 구글트랜드, 파란색이 Apache이고 빨간색이 Nginx" >}}
+![최근 5년간 구글트랜드, 파란색이 Apache이고 빨간색이 Nginx](/images/apache-vs-nginx/google-trand.png)
+최근 5년간 구글트랜드, 파란색이 Apache이고 빨간색이 Nginx
 
 전세계는 Nginx보다는 Apache에 대한 관심이 많은것으로 보이는데 국내는 아주 조금씩 Nginx에 대한 관심이 오르는것을 볼수있었다. (그래도 아직은 Apache가 월등히 우세한 편이다.)
 그럼 Nginx는 어떤식으로 돌아가는 것일까? 가장 유명한(?) 특징이라면 `Event Driven 방식`을 꼽을수 있을것 같다. Event Driven 방식에 대해 잠깐 언급을 하고 넘어가면 요청이 들어오면 어떤 동작을 해야하는지만 알려주고 다른요청을 처리하는 방식이다. ([Producer Consumer Pattern](https://dzone.com/articles/producer-consumer-pattern)과 유사하다.) 그러다보니 프로세스를 fork하거나 쓰레드를 사용하는 아파치와는 달리 CPU와 관계없이 모든 IO들을 전부 Event Listener로 미루기 때문에 흐름이 끊기지 않고 응답이 빠르게 진행이 되어 1개의 프로세스로 더 빠른 작업이 가능하게 될수 있다. 이때문에 메모리적인 측면에서 Nginx가 System Resource를 적게 처리한다는 장점이 있다고 한다.
 
-{{< image src="/images/apache-vs-nginx/nginx_process_model.png" src_l="/images/apache-vs-nginx/nginx_process_model.png" caption="Nginx Process Model (https://www.nginx.com/blog/inside-nginx-how-we-designed-for-performance-scale)" >}}
+![Nginx Process Model (https://www.nginx.com/blog/inside-nginx-how-we-designed-for-performance-scale)](/images/apache-vs-nginx/nginx_process_model.png)
+Nginx Process Model (https://www.nginx.com/blog/inside-nginx-how-we-designed-for-performance-scale)
 
 ## 그래서 뭐가 좋은가?
 

@@ -16,7 +16,8 @@ images :
 모니터링은 서비스 로직 개발 만큼 한번씩 고민해보고 경험해 봤을 중요한 영역이라 할 수 있다. 그중 웹서버에서 제공해주는 엑세스 로그는 운영하고 있는 웹서비스에 대해 여러가지 측면에서 분석할 수 있는 가장 강력한 아이템 중에 하나라고 생각한다. <!--more -->이를 통해 사용자들이 어떤 url을 많이 호출하고, 어떤 user-agent형태를 사용하는지 알게 되면 그에 따라 서비스 전략을 변경할수도 있고 악의적으로 공격적인 요청에 대해 웹서버단에서 차단을 할 수 있기 때문이다. 
 이렇게 `inbound 트래픽(외부에서 들어오는 요청)`에 대해서는 엑세스 로그를 잘 분석하면 기존의 웹 어플리케이션과는 전혀 무관하게 모니터링이 가능하지만 반대로 `outbund 트래픽(외부로 나가는 요청)`에 대해서는 어떤식으로 모니터링을 할 수 있을까? 
 
-{{< image src="/images/network-monitor-by-packetbeat/passbook.jpg" caption="월급통장의 inbound 트래픽보다 outbound 트래픽이 너무 많은 요즘...<br>이미지 출처 : https://www.app24moa.com/feedDetail/2/2002" width="80%" >}}
+![월급통장의 inbound 트래픽보다 outbound 트래픽이 너무 많은 요즘...](/images/network-monitor-by-packetbeat/passbook.jpg)
+월급통장의 inbound 트래픽보다 outbound 트래픽이 너무 많은 요즘...<br>이미지 출처 : https://www.app24moa.com/feedDetail/2/2002
 
 예컨데, 날씨 서비스를 하기 위해 외부에서 `서울날씨`라는 페이지를 조회했을 경우 기상청 API에서 넘겨받은 데이터를 가공하여 보여준다고 가정해보자. 이때 기상청에서 제공해주는 특정 API중에 어느 하나가 늦게 응답이 온다거나, 특정시간대에 에러응답을 받을경우 과연 이를 어떤식으로 모니터링 할수 있을까? 어플리케이션 코드에 `모니터링을 위한 코드`를 추가할 것인가? 혹 하나의 서버에서 A모듈은 java로, B모듈은 python으로 개발되었을 경우 각각 모듈마다 모니터링을 위한 코드를 추가하는 식으로 하다보면 비지니스 로직을 방해하거나 오히려 추가한 코드 또한 관리해야 하는 배보다 배꼽이 더 커져버릴 상황도 생길수 있다.
 어플리케이션의 비지니스 로직과는 무관하게 서버 자체에서 외부로 나가는 네트워크 트래픽에 대해 모니터링을 할 수 있는 `가벼우면서도 심플한 모듈`을 찾고 싶었다. 어플리케이션의 개발언어가 무엇이든 상관없이 별도의 에이전트 형식으로 띄워두기만 하면 네트워크 트래픽을 수집 및 분석, 나아가서는 모니터링까지 할수있는... 그래서 찾다보니 역시나 이러한 고민을 누군가는 하고 있었고 오픈소스까지 되어있는 Elastic Stack 의 Beat중 `Packetbeat`라는 데이터 수집모듈을 알게 되었다.
@@ -61,7 +62,8 @@ for blog_info in blog_info_yaml_parse_list :
 
 위 코드를 실행하면 아래처럼 아주 간단하게 `블로그 주인의 이름`과 `최신글 제목`, `링크`가 출력이 된다.
 
-{{< image src="/images/network-monitor-by-packetbeat/rss_python_script.jpg" caption="그러고 보니 너무 오랜만에 글쓰네... (숙연)" width="80%" >}}
+![그러고 보니 너무 오랜만에 글쓰네... (숙연)](/images/network-monitor-by-packetbeat/rss_python_script.jpg)
+그러고 보니 너무 오랜만에 글쓰네... (숙연)
 
 ## 백문이 불여일견? 백견이 불여일타!
 언제 어디서부터 유래된 이야기 인지는 모르지만 "백번 듣는것이 한번 보는것보다 못하고, 백번 보는것이 한번 타자 치는것보다 못하다" 라는 `개발버전` 속담이 있다. 자, 위에서 정의한 목표를 이루기 위해 실제로 각종 모듈을 설치해 보도록 하자! ( 필자가 테스트 했던 서버의 환경은 CentOS 7.4 64Bit 이니 참고 )
@@ -131,12 +133,14 @@ sudo ./packetbeat -e -c packetbeat.yml
 ```
 이렇게 하고나서 키바나에 가보면 아래처럼 Packetbeat 인덱스 패턴을 만들수 있고 수집이 되고있는것 까지 확인 가능하다.
 
-{{< image src="/images/network-monitor-by-packetbeat/packetbeat_es_kibana.jpg" caption="데이터가 엄~청 다양하고 많이 수집된다." width="80%" >}}
+![데이터가 엄~청 다양하고 많이 수집된다.](/images/network-monitor-by-packetbeat/packetbeat_es_kibana.jpg)
+데이터가 엄~청 다양하고 많이 수집된다.
 
 ## 무엇을 모니터링 할 수 있을까?
 이제 각종 구성은 했으니 처음에 목표한 `어느 rss가 가장 느린가`를 체크해 볼 시간이다. python 스크립트를 돌리면 packetbeat 에 의해 네트워크 트래픽이 수집\~분석\~Elasticsearch에 인덱싱이 되고 이를 키바나의 비쥬얼라이즈를 통해 적절하게 만들어보면 아래처럼 너무나도 간단하게 어느 rss의 응답속도가 가장 느린지 확인할 수 있다. `event.duration` 필드는 기본적으로 nano second 이다보니 아래 그림에서는 2.6초가 가장 오래걸린 rss url 이라 볼 수 있다.
 
-{{< image src="/images/network-monitor-by-packetbeat/visualize.jpg" caption="보라, 키바나의 강력한 비쥬얼라이즈 기능을! (아 눈부셔)" width="80%" >}}
+![보라, 키바나의 강력한 비쥬얼라이즈 기능을! (아 눈부셔)](/images/network-monitor-by-packetbeat/visualize.jpg)
+보라, 키바나의 강력한 비쥬얼라이즈 기능을! (아 눈부셔)
 
 한가지 더, packetbeat를 설치하고 기본 설정으로 실행하게 되면 불필요한(outbound 트래픽만을 수집하겠다던 목표와는 무관한) 데이터들도 수집되다보니 아무래도 cpu에 불필요한 부하가 발생할수 있고(아무래도 모든 네트워크 트래픽을 트래킹 하고 분석해야하니...) Elasticsearch 에도 불필요한 데이터가 인덱싱 되곤 한다. 그래서 지금의 Packetbeat 뿐만 아니라 오픈소스를 사용할 경우엔 설정값들을 정확히 알고 목적에 맞는 커스터마이징은 필수인듯 하다. 필자는 http의 outbound 트래픽만을 보고 싶었기 때문에 아래처럼 packetbeat 설정을 하고 다시 실행 해보면 Elasticsearch 에 수집되는 도큐먼트 사이즈가 확연하게 차이나는 것을 확인할 수 있다.
 ```markdown
@@ -151,7 +155,8 @@ processors:
   - drop_event.when.equals.network.direction : "inbound" # inbound는 수집하지 않겠다.
 ```
 
-{{< image src="/images/network-monitor-by-packetbeat/packetbeat_config.jpg" caption="좌측이 기본, 우측이 불필요 데이터 제외하고 나서의 수집 상태" width="50%" >}}
+![좌측이 기본, 우측이 불필요 데이터 제외하고 나서의 수집 상태](/images/network-monitor-by-packetbeat/packetbeat_config.jpg)
+좌측이 기본, 우측이 불필요 데이터 제외하고 나서의 수집 상태
 
 사실 위 설정값은 [페이스북 한국 Elasticsearch 유저그룹](https://www.facebook.com/groups/elasticsearch.kr/permalink/2384124035006756/)에 문의해서 알게된 내용이다. 역시 커뮤니티 파워, 집단지성의 힘을 다시한번 느낄 수 있었다. (모르면 물어보자! + 문제에 대해 좀더 잘 검색하도록 노력하자!)
 
@@ -159,7 +164,8 @@ processors:
 ## 마치며
 Packetbeat 을 사용하면서 가장 좋았던 점은 기존 로직과는 전혀 무관하게 작동하는 점이 가장 좋았다. 이러한 점은 어느 상황에서도 서비스 코드 디펜던시가 없어 자유롭게 활용이 가능하다는 뜻으로 해석을 해보곤 한다.
 
-{{< image src="/images/network-monitor-by-packetbeat/angry.jpg" caption="마냥 좋다고 운영환경에 무작정 도입하면 이런 따사로운 눈빛을 받을 수 있으니 참고<br>이미지 출처 : https://namu.wiki/w/%EB%82%98%EB%8A%94%20%EC%9E%90%EC%97%B0%EC%9D%B8%EC%9D%B4%EB%8B%A4" width="50%" >}}
+![마냥 좋다고 운영환경에 무작정 도입하면 이런 따사로운 눈빛을 받을 수 있으니 참고](/images/network-monitor-by-packetbeat/angry.jpg)
+마냥 좋다고 운영환경에 무작정 도입하면 이런 따사로운 눈빛을 받을 수 있으니 참고<br>이미지 출처 : https://namu.wiki/w/%EB%82%98%EB%8A%94%20%EC%9E%90%EC%97%B0%EC%9D%B8%EC%9D%B4%EB%8B%A4
 
 필자는 최근 운영환경에도 packetbeat를 적용해서 outbound 트래픽을 모니터링 하고 문제가 있는 엔드포인트에 대해 자동으로 점검을 하는 시스템을 만들려고 하고 있는데, 네트워크 패킷을 전부 까보며(?) 아무래도 cpu 성능에 지장을 줄수밖에 없는 오픈소스 모듈이다보니 다양한 테스트를 통해 서비스 운영에 영향이 없도록 설정값들을 튜닝해 가며 적용해봐야 할 것 같다. (무작정 좋다고 적용하다 오히려 큰 화를 부를 수 있다...)
 

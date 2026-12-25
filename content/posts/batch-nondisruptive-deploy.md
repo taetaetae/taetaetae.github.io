@@ -23,7 +23,8 @@ images :
 3. 실행중인 Job이 없을 경우 이제 배포를 진행한다.
 4. 배포가 완료되면 Jenkins 설정의 `끄기전 준비`를 해제한다.
 
-{{< image src="/images/batch-nondisruptive-deploy/wait.jpg" caption="실행중인 Job이 안끝나면 마냥 기다릴텐가? <br>출처 : https://m.post.naver.com/viewer/postView.nhn?volumeNo=14100660&memberNo=2032633" width="80%" >}}
+![실행중인 Job이 안끝나면 마냥 기다릴텐가?](/images/batch-nondisruptive-deploy/wait.jpg)
+실행중인 Job이 안끝나면 마냥 기다릴텐가? <br>출처 : https://m.post.naver.com/viewer/postView.nhn?volumeNo=14100660&memberNo=2032633
 
 실행되는 Job을 중단하지 못하는 상황 즉, 실행중에 중단하면 트랜잭션이 깨져 무조건 기다려야만 하는 상황이라면 배포 또한 계속 지연될 수 밖에 없는 상황인 것이다. Spring boot에 java config 를 활용하고 딱 `jar` 파일 하나를 실행하는 방식이라면 `jar`파일을 바꿔치기 하는 식으로 고민을 해볼수도 있을것 같다. 하지만 Legacy 코드가 아직 존재하여 일반 Spring 에 xml 로 config 하는 방식으로 운영중이라 `jar`파일 하나만 바꿔치기 하기엔 무리가 있는 상황. 
 

@@ -17,7 +17,8 @@ images :
 
 마침 필자가 속해 있는 팀 내에 머신러닝 스터디가 시작이 되었고, 그에 파이썬을 이용하여 스터디를 해야하는 상황. 하지만 스터디를 하는 팀원 절반 이상이 파이썬을 이용한 개발 경험이 없었고, 서로 배운것을 공유를 하면서 스터디를 하면 더 좋겠다는 생각이 들때 즈음. 언제 어디선가 봤던것이 머릿속을 스쳐 지나간다. 그건 바로 Jupyter(이하 주피터).
 
-{{< image src="/images/jupyter-install/jupyter_logo.jpg" caption="출처 : https://jupyter.org/" width="80%" >}}
+![출처 : https://jupyter.org/](/images/jupyter-install/jupyter_logo.jpg)
+출처 : https://jupyter.org/
 
 [주피터](https://jupyter.org/)는 수십 개의 프로그래밍 언어에서 대화 형 컴퓨팅을위한 오픈 소스 소프트웨어, 오픈 표준 및 서비스를 개발하기 위한 툴이라고 한다. 이 포스트를 작성하기 전까지만 해도 "주피터 == 파이썬 웹 개발툴" 이라고만 알고있었는데 좀더 찾아보니 [다양한 언어를 지원](https://github.com/jupyter/jupyter/wiki/Jupyter-kernels)하는것 같다. 
 
@@ -34,7 +35,8 @@ images :
 ## 아나콘다 설치 (덤으로 설치되는 주피터)
 우선 아나콘다를 설치하자. 아나콘다는 Anaconda(이전: Continuum Analytics)라는 곳에서 만든 파이썬 배포판으로, 수백 개의 파이썬 패키지를 포함하고 있다고 한다. 즉, 아나콘다를 설치하고 만들어진 가상환경에서 파이썬 개발을 하면 다양한 모듈이 이미 설치되어 있기 때문에 편리하다는 이야기. 
 
-{{< image src="/images/jupyter-install/ananconda.jpg" caption="출처 : https://www.anaconda.com/" width="40%" >}}
+![출처 : https://www.anaconda.com/](/images/jupyter-install/ananconda.jpg)
+출처 : https://www.anaconda.com/
 
 더불어 시스템에 기본으로 설치되어 있는 파이썬을 건드리면 여러 복잡한 문제가 발생할 수 있기에. 아나콘다를 활용하여 파이썬 3을 사용하는 가상환경을 만들어 보자.
 설치는 아주 간단하다. 아나콘다 설치파일을 다운받고 이를 실행하면 끝.
@@ -150,7 +152,8 @@ $ sudo jupyter notebook --config=/root/.jupyter/jupyter_notebook_config.py --all
 ```
 서버 ip로 접속을 해보면 로그인 페이지가 나오고 토큰을 입력하라고 한다. 그럼 당황하지 말고 서버에 나온 토큰을 입력하고 로그인을 하면 아래처럼 브라우저(?)같은 화면을 맞이할 수 있다.
 
-{{< image src="/images/jupyter-install/jupyter_install.jpg" caption="기나긴 여정끝에 맞이하는 로그인 페이지!" width="80%" >}}
+![기나긴 여정끝에 맞이하는 로그인 페이지!](/images/jupyter-install/jupyter_install.jpg)
+기나긴 여정끝에 맞이하는 로그인 페이지!
 
 그런데 기다란 토큰을 입력하는 것보단 외우기 쉬운 패스워드를 입력하는게 더 편할테니, 하단 영역에서 패스워드를 설정해두면 다음번엔 (토큰보다는 외우기 쉬운) 패스워드를 입력하고 로그인이 가능하다.
 
@@ -166,7 +169,8 @@ sudo jupyter notebook --config=/root/.jupyter/jupyter_notebook_config.py --allow
 IDE처럼 엄청난 기능을 제공하진 않지만 외부에서 누구나 간단히 접속하여 파이썬 코딩을 할 수 있는 상태가 되었다. 폴더 기능도 제공하니 각자의 환경(폴더)을 만들어서 코드를 작성할 수 있다.
 여기서는 "notebook" 이라는 개념으로 불리우는데 파이썬 파일을 만들고 언제나 그랬듯 hello world 를 출력한뒤 Shift+Enter 을 누르면 바로 결과물이 나오는 것을 확인할 수 있다.
 
-{{< image src="/images/jupyter-install/download_notebook.jpg" caption="위 메뉴에서 다양한 포맷으로 다운을 받을 수 있다." width="40%" >}}
+![위 메뉴에서 다양한 포맷으로 다운을 받을 수 있다.](/images/jupyter-install/download_notebook.jpg)
+위 메뉴에서 다양한 포맷으로 다운을 받을 수 있다.
 
 자동완성은 "Tab", 어느정도 시간이 지나면 자동으로 저장이 되고, File → Download as → Notebook(.ipynb) 로 추출을 한뒤 gist 에도 업로드가 가능하다. 아주 이쁘게. (gist 에 올려진 주피터 노트북 결과물 : [링크](https://gist.github.com/search?l=Jupyter+Notebook&q=ipynb))
 

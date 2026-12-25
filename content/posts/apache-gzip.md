@@ -29,7 +29,8 @@ images :
 그럼 gzip 을 사용했을때와 사용하지 않았을때의 차이는 어떻게 다를까? 우선 Request/Response Flow 를 잠깐 살펴보면 다음과 같다.
 - gzip 사용 전
 
-{{< image src="/images/apache-gzip/before_gzip.png" src_l="/images/apache-gzip/before_gzip.png" caption="출처 : betterexplained.com" >}}
+![출처 : betterexplained.com](/images/apache-gzip/before_gzip.png)
+출처 : betterexplained.com
 
 1. 브라우저가 서버측에 `/index.html`을 요청한다.
 2. 서버는 Request를 해석한다.
@@ -38,7 +39,8 @@ images :
 
 - gzip 사용 후
 
-{{< image src="/images/apache-gzip/after_gzip.png" src_l="/images/apache-gzip/after_gzip.png" caption="출처 : betterexplained.com" >}}
+![출처 : betterexplained.com](/images/apache-gzip/after_gzip.png)
+출처 : betterexplained.com
 
 1. 브라우저가 서버측에 `/index.html`을 요청한다.
 2. 서버는 Request를 해석한다.

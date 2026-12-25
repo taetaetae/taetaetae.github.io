@@ -39,7 +39,8 @@ images :
 
 이러한 데이터를 키바나에서 보면 아래처럼 볼수있는데 한눈에 봐도 과연 의미있는 요청들일까? 하는 의구심이 들정도이다. (1시간 아파치 엑세스 로그)
 
-{{< image src="/images/apache-408-response-code/200vs400.png" src_l="/images/apache-408-response-code/200vs400.png" caption="주황색이 408응답" >}}
+![주황색이 408응답](/images/apache-408-response-code/200vs400.png)
+주황색이 408응답
 
 그럼 이런 호출들은 도대체 뭘까? 천천히 생각좀 해보자.
   1. 정상적이지 않는 호출로 우리 서버의 취약점을 파악하려 하는것들일까?
@@ -56,8 +57,8 @@ images :
 ### # 재현상황
 우선 아파치버전은 2.2이고 `KeepAlive Off`가 되어있는 상황. 아래그림처럼 집PC - 공유기 - VPN - Apache - tomcat jenkins 상황이였는데 젠킨스에 한번 접속후에는 항상 408 응답이 주루룩(?) 발생하는것을 알수 있었다. (사실 맨위에 엑세스 로그가 재현한 엑세스 로그이다.)
 
-{{< image src="/images/apache-408-response-code/network_flow.png" src_l="/images/apache-408-response-code/network_flow.png" caption="요청의 흐름" >}}
-
+![요청의 흐름](/images/apache-408-response-code/network_flow.png)
+요청의 흐름
 
 ### # 결론
 정확한 근거를 추론할수는 없었지만 재현한 바에 의해 결론을 내리자면, 특정 네트워크 환경에서 408응답이 발생하는것을 알수 있었다. (그중에 하나가 공유기 환경이라는 점)

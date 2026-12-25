@@ -17,7 +17,8 @@ images :
 이번 포스팅에서는 스프링 부트를 사용하면서 어노테이션이라는 간편함에 취해(?) "돌격 앞으로, 닥공" 의 자세로 개발을 하려했던 필자를 보고 "반성"의 자세로 필터를 등록하는 방법에 대해 명확하게 정리를 하고자 한다. 마지막으로는 아주 간단하면서도 엄청나게 위험한 필터 설정 사례에 대해서도 짚고 넘어가보자.
 그냥 넘어가면 아쉬우니, 한번이라도 'spring' 이라는 framework 를 접해본 사람이라면 봤을법한 그림을 첨부하는것으로 필터란 무엇인가 에 대한 설명을 대신하는게 좋겠다.
 
-{{< image src="/images/spring-boot-filter/spring-request-lifecycle.jpg" caption="출처 : https://justforchangesake.wordpress.com/2014/05/07/spring-mvc-request-life-cycle/" width="50%" >}}
+![출처 : https://justforchangesake.wordpress.com/2014/05/07/spring-mvc-request-life-cycle/](/images/spring-boot-filter/spring-request-lifecycle.jpg)
+출처 : https://justforchangesake.wordpress.com/2014/05/07/spring-mvc-request-life-cycle/
 
 방법을 설명하기 전에 동일하게 사용될 필터와 컨트롤러 코드를 보면 다음과 같다.
 
@@ -196,7 +197,8 @@ Suspicious URL pattern: [/filtered*] in context [], see sections 12.1 and 12.2 o
 ## 필터에 @Component 가 설정되어 있다면?
 이 내용이 필자가 꼭 이야기 하고 싶었던 부분이다. 보통 "무엇"을 적용하기 위해서는 구글링을 해보거나 도큐먼트를 보기 시작한다. 그래서 적절한 예제코드나 방법을 찾게 되면 바로 적용. 돌려보고 이상없으면 "빨래 \~ 끝" 느낌으로 거기서 끝을 낸다.
 
-{{< image src="/images/spring-boot-filter/end.jpg" caption="이건 뭐 그냥 하면 되잖아? <br> 출처 : https://www.popmatters.com/161123-strong-weightlifting-as-metaphor-2495831472.html" width="60%" >}}
+![이건 뭐 그냥 하면 되잖아?](/images/spring-boot-filter/end.jpg)
+이건 뭐 그냥 하면 되잖아? <br> 출처 : https://www.popmatters.com/161123-strong-weightlifting-as-metaphor-2495831472.html
 
 왜 그랬던건지는 모르겠지만 필자가 적용한 필터에 "@Component" 가 적용되어 있었고, 필터가 잘 걸리는 것 까지 확인했지만 오히려 모든 url 에 필터가 걸려버린 것이다. 왜일까? 필자가 적용한 필터의 모습은 다음과 같았고
 

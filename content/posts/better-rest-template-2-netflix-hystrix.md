@@ -1,5 +1,6 @@
 ---
 title: 조금 더 괜찮은 Rest Template 2부 - Circuit-breaker
+series: "조금 더 괜찮은 Rest Template"
 date: 2020-03-29 23:09:16
 categories:
   - tech
@@ -23,7 +24,8 @@ images :
 
 기존 한덩어리로 관리되던 Monolithic Architecture 에서는 자체적으로 관리하기 때문에 이러한 에러 컨트롤 또한 자체적으로 관리를 할 수 있지만, 모듈이 모듈을 호출하게 되는 Microservice Architecture 로 바뀌다보니 이런 "연쇄 장애(?)" 같은 현상이 발생하게 되는 경우가 있다. 호출을 받는 서버의 상태가 이상하면 (에러응답이 지정한 임계치를 벗어나는 수준으로 맞춰서 발생한다면) 적절하게 호출을 하지 않고 (2차 장애를 내지 않도록 호출 자체를 하지 않고) 어느정도 기다리다 클라이언트에게는 에러응답이 아닌 미리 정해둔 응답을 내려주고, 에러가 복구되면 다시 호출하도록 하는 "무언가" 가 필요하지 않을까?
 
-{{< image src="/images/better-rest-template-2-netflix-hystrix/domino.gif" caption="연쇄 장애. 제발 멈춰... <br> 출처 : http://dpg.danawa.com/mobile/community/view?boardSeq=175&listSeq=4066389" width="30%" >}}
+![연쇄 장애. 제발 멈춰...](/images/better-rest-template-2-netflix-hystrix/domino.gif)
+연쇄 장애. 제발 멈춰... <br> 출처 : http://dpg.danawa.com/mobile/community/view?boardSeq=175&listSeq=4066389
 
 지난 포스팅에 이어 이번 포스팅 에서는 그 "무언가". 즉, Circuit-breaker 에 대해 알아보고 직접 구현 및 테스트 하면서 돌아가는 원리에 대해 이해 해보고자 한다. 막상 개념은 머릿속에 있지만 직접 구현해보지 않으면 내것이 아니기에, 직접 구현하고 설정값들을 바꿔가면서 언젠가 필요한 순간에 꺼내서 사용할 수 있는 나만의 "무기" 를 만들어 보고자 한다.
 
@@ -283,11 +285,13 @@ management.endpoints.web.exposure.include=hystrix.stream
 
 그럼 끝이다. (응? 이게 끝이라고?) 그렇다. 필자도 아주 놀랬는데 생각해보니 모니터링을 위해 별도의 코드가 들어가는 자체가 이상한 부분같다. 아주 심플하게 모듈과 설정만 추가해주면 모니터링이 가능하다. 그럼 진짜 모니터링을 해보자. 일부러 여러번 호출해서 서킷브레이커를 발동시키면 모니터링 페이지에서는 어떤식으로 나오는지 확인해보자. 우선 이렇게 설정한뒤 실행을 하면 `/hystrix`로 접근이 가능하고 귀엽지만 뭔가 놀랜 표정의 곰돌이가 반기는 것을 확인할 수 있다. 그다음 url 에 `http://localhost:8080/actuator/hystrix.stream` 를 입력후 "Monitor Stream"을 클릭하면 아래와 같은 화면을 볼 수 있다.
 
-{{< image src="/images/better-rest-template-2-netflix-hystrix/hystrix.jpg" caption="곰돌이가 조금 화난것 같다. (코딩좀 잘하라고?)" width="80%" >}}
+![곰돌이가 조금 화난것 같다. (코딩좀 잘하라고?)](/images/better-rest-template-2-netflix-hystrix/hystrix.jpg)
+곰돌이가 조금 화난것 같다. (코딩좀 잘하라고?)
 
 뭔가 로딩중인것 같은데 올바른 요청 `/index?key=taetaetae` 을 해보면 그래프가 바뀌고 잘못된 요청 `/index?key=taekwan` 을 여러번 해보다가 잠시 멈추고 를 반복해보면 서킷브레이커가 open 되었다가 다시 close 된것을 확인할 수 있다.
 
-{{< image src="/images/better-rest-template-2-netflix-hystrix/monitor_execute.gif" caption="에러가 발생하면 open, 설정한 시간이 지나고 정상 응답이 되면 close" width="80%" >}}
+![에러가 발생하면 open, 설정한 시간이 지나고 정상 응답이 되면 close](/images/better-rest-template-2-netflix-hystrix/monitor_execute.gif)
+에러가 발생하면 open, 설정한 시간이 지나고 정상 응답이 되면 close
 
 ##  마치며
 물론 위에서 설정한 내용은 서비스에 적용하기도 부끄러울만큼 아주 극단적이고 다양한 상황이 전혀 고려되지 않은 설정값이다. 현 시스템에 맞춰 설정값을 커스터마이징 하며 최적의 설정값을 찾아야 할 것이다. 또한 무조건 "설정한 값에 의해서 서킷브레이커가 잘 동작 하겠지" 라고 믿는것(?)보다 모니터링을 추가로 설정해서 실제로 언제 서킷브레이커가 작동을 하는지 확인을 해봐야 할 것 같다. 나아가서 이 모니터링 페이지가 있다고 해서 주식 차트 보는것 마냥 계속 보고 있을수는 없는일. 모니터링 페이지를 봐야할 시점이 오게 된다면 자동으로 알림을 받도록 해서 필요할 때만 모니터링을 할 수 있도록 해야 할 것 같다. (이상하게 주식으로 시작해서 주식으로 끝나는 것 같은 느낌은 뭐지...)

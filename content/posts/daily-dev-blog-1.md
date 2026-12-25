@@ -1,5 +1,6 @@
 ---
 title: 기술블로그 구독서비스 개발 후기 - 1부
+series: "기술블로그 구독서비스 개발 후기"
 date: 2018-08-05 10:27:21
 categories:
   - tech
@@ -35,17 +36,20 @@ images :
 
 위 두가지만 보면 너무 간단했다. 또한 기존에 사용하지 않았던 기술들을 사용해보면서 `최대한 심플하게` 개발하는것을 첫 개인 프로젝트의 목표로 하고 싶었다. 하여 생각한 아키텍처는 다음과 같다.
 
-{{< image src="/images/daily-dev-blog-1/architecture.png" src_l="/images/daily-dev-blog-1/architecture.png" caption="최대한 심플하게 설계해보자." >}}
+![최대한 심플하게 설계해보자.](/images/daily-dev-blog-1/architecture.png)
+최대한 심플하게 설계해보자.
 
 데이터는 해당 github에 있길래 그냥 가져다 쓰려고 했으나 그래도 데이터를 관리하시는 분께 허락을 받고 사용하는게 상도덕(?)인것 같아 수소문끝에 연락을 해서 허락받는데 성공하였다.
 
-{{< image src="/images/daily-dev-blog-1/message.png" src_l="/images/daily-dev-blog-1/message.png" caption="데이터 사용을 허락해주신 천사같으신분..." >}}
+![데이터 사용을 허락해주신 천사같으신분...](/images/daily-dev-blog-1/message.png)
+데이터 사용을 허락해주신 천사같으신분...
 
 > 이 자리를 빌어 데이터를 사용할수 있도록 [허락해주신분](https://www.facebook.com/sarojaba) 께 감사인사를 표합니다.
 
 홈페이지를 만들기 위해서는 이제껏 삼겹살에 소주처럼(응?) Java에 Spring을 사용해 왔었지만 이번엔 좀 다른 방식을 사용하고 싶었다. 
 
-{{< image src="/images/daily-dev-blog-1/language_framework.png" src_l="/images/daily-dev-blog-1/language_framework.png" caption="물론 삼겹살에 맥주, 치킨에 소주를 먹어도 되긴 하지만..." >}}
+![물론 삼겹살에 맥주, 치킨에 소주를 먹어도 되긴 하지만...](/images/daily-dev-blog-1/language_framework.png)
+물론 삼겹살에 맥주, 치킨에 소주를 먹어도 되긴 하지만...
 
 최근에 Flask라는 python기반 웹 프레임워크를 만져본 [경험](https://taetaetae.github.io/2018/06/29/simple-web-server-flask-apache/)이 있어서 이렇다할 고민없이 빠른 결정을 할수 있었다. 또한 DB는 mysql 이나 기타 memory DB를 사용할까 했지만 이또한 심플하게 파일을 활용하는 sqlite3 을 사용하고자 하였다.
 
@@ -55,15 +59,16 @@ Flask를 활용하기 위해서는 당연히 웹서버가 필요했다. 처음�
 마지막 희망으로 언제샀는지 서랍속 깊이 자고있던 라즈베리 파이를 꺼내서 공유기 DDNS설정을 하고 라즈베리안을 설치하며 웹서버를 위한 셋팅을 시도해보았으나 언제나 그렇듯 (시험공부 하기전에 책상 정리하고 괜히 방청소까지 하다가 피곤해서 자버리는듯한 느낌) 배보다 배꼽이 클것같아 이또한 진행하다가 중단하게 된다.
 결국 AWS에서 1년동안은 무료로 사용할수 있는 [Free Tier](https://aws.amazon.com/ko/free/) 라는걸 발견하고 이참에 나도한번 사용해보자라는 마음을 가지고 과금되지 않게 조심조심 셋팅을 할수 있었다. 물론 뒤에서 이야기 하겠지만 약간의 과금은 필요했다ㅠ (나름 심도깊었던 고민을 한방에 해결해버리는 AWS 짱;; 이래서 AWS~ AWS~ 하는가 싶었다.)
 
-{{< image src="/images/daily-dev-blog-1/select_server.png" src_l="/images/daily-dev-blog-1/select_server.png" caption="돌고 돌다 킹갓엠페러제네럴 AWS를 만나게 된다." >}}
+![돌고 돌다 킹갓엠페러제네럴 AWS를 만나게 된다.](/images/daily-dev-blog-1/select_server.png)
+돌고 돌다 킹갓엠페러제네럴 AWS를 만나게 된다.
 
 ## AWS와 DNS, 그리고 Elastic Stack까지
 
 AWS Free Tier 에서는 참 고맙게도 다른사람들이 접속할수있도록 공인 IP를 제공해 줬다. 그래서 아파치에 Flask를 연동까지 하고 최대한 심플하게 웹페이지를 작성하여 접속이 가능하도록 했는데 문제는 IP주소로 서비스를 하기에는 뭔가 2% 부족해보였다. 그래서 무료 도메인을 찾아다니던 도중 https://freedns.afraid.org/ 이라는 서비스를 찾고 결국 http://daily-devblog.mooo.com 라는 도메인으로 AWS에 설정된 공인IP를 연동시킬수 있었다. (지금은 redirect 시켜둔 상태, 2부에서 왜 도메인을 구입했는지에 설명할 예정이다.)
 또한 예전 조직장님의 말씀이 떠올라 서비스에서의 또다른 인사이트를 찾기 위해 EC2 서버 한대 더 발급받아 (한대에 전부 올리기에는 메모리가 부족했다;;) Elastic Stack 을 셋팅하여 로깅을 할수 있었고 이를 아래 그림처럼 키바나로 시각화 할수 있었다. (이 얼마나 아름다운가... 다시한번 Elastic Stack 에 무한 감동을;;)
 
-{{< image src="/images/daily-dev-blog-1/kibana.png" src_l="/images/daily-dev-blog-1/kibana.png" caption="각종 로깅을 통해 만들어낸 우아한 대시보드" >}}
-
+![각종 로깅을 통해 만들어낸 우아한 대시보드](/images/daily-dev-blog-1/kibana.png)
+각종 로깅을 통해 만들어낸 우아한 대시보드
 
 하지만 탄탄대로일것만 같았던 첫번째 개인 프로젝트는 여러가지 문제점들이 발생하였고 한 일주일동안 두세시간 자며 트러블 슈팅을 해야만 했었다. (업무시간을 피해가며 하다보니 시간이 나질 않았다...)
 

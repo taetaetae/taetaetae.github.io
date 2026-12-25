@@ -36,8 +36,8 @@ public class SampleController {
 
 ## 요구사항
 
-{{< image src="/images/controller-common-logging/bull_fighting.gif" caption="와 개발하자아!<br>출처 : https://gfycat.com/ko/brightevilaoudad" width="80%" >}}
-
+![와 개발하자아!](/images/controller-common-logging/bull_fighting.gif)
+와 개발하자아!<br>출처 : https://gfycat.com/ko/brightevilaoudad
 
 투우사가 흔드는 빨간 천을 보며 돌진하는 황소처럼 (쓰고보니 너무 TMI 같다....) 당장 코딩을 시작하며 개발을 할 수도 있지만 정작 원하는 기능이 무엇인지 천천히 정리하고 넘어갈 필요가 있는 것 같다. (어쩔땐 오히려 후자가 더 빠른 개발을 하게 되는것 같다.)
 1. GET, POST 등 다양한 http method 로 구현된 모든 컨트롤러의 파라미터와 기타 Request 정보가 로깅이 되야 한다.
@@ -48,7 +48,8 @@ public class SampleController {
 ## 구현하기 - Request 의 파라미터 정리
 Request 의 모든 로깅을 한곳에서 처리하기 위해서 filter(필터)를 활용하였다. 필터는 Dispatcher servlet의 앞단에 위치하고 있기 때문에 모든 정보를 확인할 수 있는데 용이하다. 물론 인터셉터를 활용해서도 방법이 있겠지만 본 포스팅 에서는 필터를 활용해서 구현하는것을 목적으로 한다. (사실 인터셉터로 몇번 시도해보다가 실패해서...유유 )
 
-{{< image src="/images/controller-common-logging/spring-request-lifecycle.jpg" caption="Spring MVC Request Life Cycle<br>출처 : https://justforchangesake.wordpress.com/2014/05/07/spring-mvc-request-life-cycle/" width="80%" >}}
+![Spring MVC Request Life Cycle](/images/controller-common-logging/spring-request-lifecycle.jpg)
+Spring MVC Request Life Cycle<br>출처 : https://justforchangesake.wordpress.com/2014/05/07/spring-mvc-request-life-cycle/
 
 Filter를 만들기 전에 Filter에서 사용할 주요 핵심(?) 클래스가 필요한데 `HttpServletRequest` 를 Wrapping 해서 사용하기 위해 `HttpServletRequestWrapper`를 상속받는 클래스를 만들자. Request 에 담겨있는 param 과 body로 요청이 들어올 경우 body에 있는 내용을 param 에 담는 로직이다. 주요 설명은 코드 안에서 주석으로 설명하겠다. 
 ```java
@@ -264,8 +265,8 @@ https://jojoldu.tistory.com/71
 
 그래서 아래처럼 테스트를 해보면 GET 이던 POST 이던 로깅이 되는것을 확인할수 있다.
 
-{{< image src="/images/controller-common-logging/test.jpg" caption="더 이쁘게 로깅을 하는건 자유!" width="80%" >}}
-
+![더 이쁘게 로깅을 하는건 자유!](/images/controller-common-logging/test.jpg)
+더 이쁘게 로깅을 하는건 자유!
 
 ## 마치며
 사실 이 로직을 만들게 된 계기는 팀원중에 한분이 "GET 의 파라미터는 로깅이 되는데 POST 의 파라미터는 로깅이 안되요" 라는 말에 투우사 앞에 있는 황소마냥 찾아보다 만들게 되었다. 참고로 이 부분은 하나의 `무기`가 될것 같아 github에 공개를 하였고 위에서 적었던 요구사항보다 더 좋은 내용이 있다면 언제든지 PullRequest 를 날려주기를 바란다. Spring Boot 환경에서 Filter를 추가하며 구성하였다. 

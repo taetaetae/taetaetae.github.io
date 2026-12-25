@@ -24,7 +24,8 @@ https://httpd.apache.org/docs/2.4/mod/core.html#keepalive
 ## 정리
 기본적으로 외부 사용자에 의해 요청(access)이 들어오게 되면 mpm방식이 어떤거든 간에 `(아파치 MPM에 대해서도 정리를 해야겠군..)` 아파치가 처리를 하든 WAS에게 넘겨주든 하나의 흐름이 들어오는데 동일한 사용자에 대해서 이 흐름을 끊고 다시 요청 받을것인가 아니면 연결을 유지하고 바로 처리를 할것인가에 대한 설정값으로 이해하면 좋을듯 싶다. ~~필자가 표현을 잘 못해서 그런것일수도 있으니~~ 그림으로 보는게 가장 빠를지도 모르겠다.
 
-{{< image src="/images/apache-keep-alive/keepalive_on_off.png" src_l="/images/apache-keep-alive/keepalive_on_off.png" caption="출처 : https://www.svennd.be/keepalive-on-or-off-apache-tuning" >}}
+![출처 : https://www.svennd.be/keepalive-on-or-off-apache-tuning](/images/apache-keep-alive/keepalive_on_off.png)
+출처 : https://www.svennd.be/keepalive-on-or-off-apache-tuning
 
 위 그림은 IT전공자라면(?) 한번쯤은 봤을 `tcp 3-way handshake` 인데, keepAlive 를 on 하면 초기 연결하는 비용을 조금이나마 줄일수 있다는걸 보여준다. 즉, 다시말하면 keepAlive는 한번 연결된 상대에 대해서 연결을 잃지 않고(이런저런 설정값에 의존) 지속적으로 요청에 응답을 해줄수 있다는 옵션이다. 간단하게 생각하면 이 설정값을 이용하면 모든 요청에 의해서 지속적으로 응답을 해줄수 있으니 무조건 on하면 되는거 아닐까? 하는 생각이 먼저든다. default 값도 on 이니. 허나 자칫 잘못하면 메모리가  모든 접속자 마다 연결 유지를 해 놓아야 하기 때문에 아파치 프로세스수가 기하 급수적으로 늘어나 MaxClient값을 초과하게 된다. 또한 On상태일때 접속유지 하는 프로세스들 때문에 메모리를 그 만큼 많이 사용하게 된다.
 이 양날의 검 `keepAlive`는 과연 어떻게 사용해야 하는걸까?

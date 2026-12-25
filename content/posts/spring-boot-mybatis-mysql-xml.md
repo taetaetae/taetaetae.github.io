@@ -15,7 +15,8 @@ images :
 ---
 실무에서 개발을 하다보면 과거 누군가 잘 구성해 놓은 밥상(legacy)에 숟가락만 얹는 느낌으로 `로직 구현`만 할때가 있다. 그러다보면 각종 레이어가 어떻게 구성(설정)되어있는지도 모르고 <!-- more --> 간혹 설정에서 문제가 발생하면 "아 내가 이것도 모르고 이제까지 개발을 해왔나" 하는 자괴감이 들며 몇시간을 삽질하는 경우가 있다. 그게 지금의 필자인것 같다. (눙물...)
 
-{{< image src="/images/spring-boot-mybatis-mysql-xml/mung.jpg" caption="출처 : http://blog.naver.com/PostView.nhn?blogId=ondo_h&logNo=221437452142" width="30%" >}}
+![출처 : http://blog.naver.com/PostView.nhn?blogId=ondo_h&logNo=221437452142](/images/spring-boot-mybatis-mysql-xml/mung.jpg)
+출처 : http://blog.naver.com/PostView.nhn?blogId=ondo_h&logNo=221437452142
 
 사이드 프로젝트 초기셋팅을 하며 호기롭게 spring boot 최신버전에서 db를 연동하려 했는데 막상 완전 바닥부터 해본 경험이 적다보니 (spring boot 2 버전에서는 더욱더...) 어디서부터 뭘 설정을 해야할지... 그리고 `이럴때 보는` 도큐먼트를 봐도 잘 이해가 안되어 삽질을 해가며 당황하기 일쑤였다.
 이번 포스팅에서는 아래와 같은 구성을 하는데 목표를 두고자 한다.
@@ -29,7 +30,7 @@ images :
 필자는 IntelliJ를 사용하고 있어서 새로 프로젝트를 만들려고 할때 클릭 몇번만으로 dependency 설정까지 다 해주기 때문에 편하고 좋았다. 혹 이클립스나 다른 IDE를 사용하고 있다면 https://start.spring.io/ 을 참고하면 도움이 될것같다. 여기서도 클릭 몇번으로 IntelliJ 에서 해주는 것처럼 내가 사용할 모듈을 선택하고 generate 를 누르면 프로젝트가 생성되어 다운로드 받아진다. (참 좋은 세상...)
 우선 File → New → Project 를 눌러서 아래 창을 열어보자. 그리고 뭔가 다 해줄것 같은 (개발도 해주면 안되나...) `Spring Initializr`을 선택후 아래와 같은 설정을 적어준 뒤 다음을 눌러준다.
 
-{{< image src="/images/spring-boot-mybatis-mysql-xml/1.jpg" caption="" width="80%" >}}
+![](/images/spring-boot-mybatis-mysql-xml/1.jpg)
 
 사용할 모듈을 선택해주자. 필자는 이것저것(?)을 도와주는 `lombok`과 `Mybatis`, `MySQL`을 선택하고 프로젝트를 생성하였다. 그러면 이쁜(?) pom.xml 과 함께 당장 개발을 시작할 수 있는 환경이 제공된다.
 ```xml
@@ -51,7 +52,7 @@ images :
 </dependencies>
 ```
 
-{{< image src="/images/spring-boot-mybatis-mysql-xml/2.jpg" caption="" width="80%" >}}
+![](/images/spring-boot-mybatis-mysql-xml/2.jpg)
 
 우선 여기까지 잘 되었는제 확인해보기 위해 Controller 에 현재시간을 출력하는걸 만들어 보고
 ```java
@@ -66,8 +67,7 @@ public class ApiController {
 ```
 톰켓을 실행해보면 정상적으로 접속과 출력이 되는것을 확인할 수 있다.
 
-{{< image src="/images/spring-boot-mybatis-mysql-xml/3.jpg" caption="" width="80%" >}}
-
+![](/images/spring-boot-mybatis-mysql-xml/3.jpg)
 
 ## MySQL 연동하기
 필자가 허둥지둥 했던점 중 하나는 MyBatis와 MySQL을 동시에 연동하려고 하다보니 문제가 발생해도 어디서의 문제인지를 제대로 파악하지 못하고 삽질했다는 점이다. 여기서 정확히 짚고 넘어가면 우선 데이터를 연결해주는 ORM인 MyBatis를 셋팅해준 다음 MySQL을 연동해주는 식으로 분리해서 설정을 하면 햇갈리지 않고 (돌아가지 않고) 보다 빠르게 설정이 가능할것 같다. (여기서 순서는 중요하지 않고 별도로 설정해야 한다는 관점이 중요한것 같다.)
@@ -145,7 +145,7 @@ public class DatabaseConfiguration {
 이 설정은 위에서 설정한 datasource를 사용하고 쿼리가 작성되는 xml위치를 지정해 줌으로써 추후 `Mapper` or `DAO` 레벨에서 사용되는 쿼리를 인식해주는 과정이다. 여기서 `classpath`는 `src/main/resourcs`이고 해당 쿼리가 있는 xml 위치는 본인의 취향대로 위치키시고 그에 맞도록 설정해주면 된다.
 이렇게 한뒤 MySQL Workbench 로 DB에 접속후 임의의 데이터를 생성한 다음
 
-{{< image src="/images/spring-boot-mybatis-mysql-xml/4.jpg" caption="" width="80%" >}}
+![](/images/spring-boot-mybatis-mysql-xml/4.jpg)
 
 DAO 를 만들어 주고 이를 호출해보면 정상적으로 데이터를 읽어오는것이 확인된다.
 - DAO
@@ -197,11 +197,11 @@ public class ApiController {
 ```
 - 결과
 
-{{< image src="/images/spring-boot-mybatis-mysql-xml/5.jpg" caption="" width="80%" >}}
+![](/images/spring-boot-mybatis-mysql-xml/5.jpg)
 
 ## 마치며
 
-{{< image src="/images/spring-boot-mybatis-mysql-xml/gvsc.png" caption="" width="80%" >}}
+![](/images/spring-boot-mybatis-mysql-xml/gvsc.png)
 
 이 코드를, 그리고 이 포스팅을 작성하기 직전까지만 해도 "그냥 하면 되는거 아니야?"라고 생각했지만 알고있는 지식과 막상 해보는건 정말 하늘과 땅차이 라는걸 다시한번 느끼게 되었다. (자괴감의 연속...) 더불어 Spring Boot 의 간편함에 놀라웠고 이제 회사일이 조금 잠잠해졌으니 (과연?) Spring Boot로 이것저것 만들며 스터디를 해야겠다고 다짐해본다.
 

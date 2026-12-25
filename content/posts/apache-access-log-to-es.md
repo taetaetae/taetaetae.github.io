@@ -16,7 +16,9 @@ images :
 apache access log 를 분석하고 싶은 상황이 생겼다. 아니 그보다 apache access에 대해서 실시간으로 보고싶었고, log를 검색 & 데이터를 가공하여 유의미한 분석결과를 만들어 보고 싶었다. 그에 생각한것이 (역시) `ElasticStack`.<!-- more -->
 
 처음에 생각한 방안은 아래 그림처럼 단순했다.
-{{< image src="/images/apache-access-log-to-es/model_1.png" src_l="/images/apache-access-log-to-es/model_1.png" caption="처음 생각한 단순한 구조" >}}
+
+![처음 생각한 단순한 구조](/images/apache-access-log-to-es/model_1.png)
+처음 생각한 단순한 구조
 
 하지만, 내 단순한(?) 예상은 역시 빗나갔고 logstash에서는 다음과 같은 에러를 내뱉었다.
 
@@ -27,7 +29,8 @@ https://www.facebook.com/groups/elasticsearch.kr/?multi_permalinks=1566735266745
 역시 나보다 한참을 앞서가시는 분들은 이미 에러가 뭔지 알고 있으셨고, 중간에 버퍼를 두고 하니 잘된다는 의견이 있어 나도 따라해봤다. 물론 답변중에 나온 redis가 아닌 기존에도 비슷한 구조에서 사용하고 있던 kafka를 적용.
 아, 그전에 현재구성은 Elasticsearch 노드가 총 3대로 클러스터 구조로 되어있는데 노드를 추가로 늘리며 스케일 아웃을 해보기전에 할수있는 마지막 방법이다 생각하고 중간에 kafka를 둬서 부하를 줄여보고 싶었다. (언제부턴가 마치 여러개의 톱니바퀴가 맞물려 돌아가는듯한 시스템 설계를 하는게 재밌었다.) 아래 그림처럼 말이다.
 
-{{< image src="/images/apache-access-log-to-es/model_2.png" src_l="/images/apache-access-log-to-es/model_2.png" caption="그나마 좀더 생각한 구조" >}}
+![그나마 좀더 생각한 구조](/images/apache-access-log-to-es/model_2.png)
+그나마 좀더 생각한 구조
 
 그랬더니 거짓말 처럼 에러하나 없이 잘 인덱싱이 될수 있었다. logstash가 양쪽에 있는게 약간 걸리긴 하지만, 처음에 생각한 구조보다는 에러가 안나니 다행이라 생각한다.
 
@@ -50,7 +53,9 @@ filter {
 }
 ```
 이렇게 하고 elasticsearch 에 인덱싱을 하면 키바나에서 다음과 같이 볼수 있다.
-{{< image src="/images/apache-access-log-to-es/access_log_kibana.png" src_l="/images/apache-access-log-to-es/access_log_kibana.png" caption="키바나에 내가 원하는 구조대로 이쁘게 들어가 있는 access log" >}}
+
+![키바나에 내가 원하는 구조대로 이쁘게 들어가 있는 access log](/images/apache-access-log-to-es/access_log_kibana.png)
+키바나에 내가 원하는 구조대로 이쁘게 들어가 있는 access log
 
 ## 각 필드가 아닌 한줄로 인덱싱이 되어버린다.
 Elasticsearch 에 인덱싱이 되긴 하는데 로그 한줄이 통째로 들어가 버린다. `message`라는 이름으로... 알고보니 현재 구조는 logstash가 kafka 앞 뒤에 있다보니 producer logstash 와 consumer logstash 의 `codec`이 맞아야 제대로 인덱싱이 될수 있었다.
@@ -107,7 +112,8 @@ output{
 
 이런 저런 삽질의 과정의 끝에는 달콤한 보상이 따르는것 같다.(항상 그러는건 아니지만..) 아래처럼 대시보드를 만들어 한눈에 apache 단에서의 request를 분석할수 있게 되었다. 물론 이보다 더 한것도 할수 있을것 같다. 
 
-{{< image src="/images/apache-access-log-to-es/kibana.png" src_l="/images/apache-access-log-to-es/kibana.png" caption="키바나 대시보드 모습" >}}
+![키바나 대시보드 모습](/images/apache-access-log-to-es/kibana.png)
+키바나 대시보드 모습
 
 매번 새로운 기술을 습득할때마다 느끼는거지만, 고전 기술로 어렵게 어렵게 시간을 소비하며 구성하는 것보다 새로운 기술을 빨리 습득하고 삽질할 시간에 더 다양한 생각을 해보는게 좋은것 같다. 특히 이 Elasticsearch 는 설정 몇번만으로 이렇게 강력한(?) 구성을 만들수 있다는거에 너무 신기하면서도 감사하다.
 

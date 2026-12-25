@@ -1,9 +1,10 @@
 ---
 title: 기술블로그 구독서비스 개발 후기 - 3부
+series: "기술블로그 구독서비스 개발 후기"
 date: 2019-02-17 01:17:27
 categories:
   - tech
-tag:
+tags:
   - archives-2019
 url : /2019/02/17/daily-dev-blog-3/
 featuredImage: /images/daily-dev-blog-3/ddb-thumnail.jpg
@@ -13,7 +14,8 @@ images :
 
 작년 7월 12일부터 시작한 필자의 첫 토이프로젝트인 [기술블로그 구독서비스](http://daily-devblog.com). 오픈할 때까지만 해도 "AWS 프리티어를 사용하고 있는 1년 안에 구독자가 설마 1,000명이 넘겠어?" 라고 생각을 했었는데 <!-- more --> 오픈을 하고 220일째 되는 바로 어제 어느덧 벌써 구독자가 1,000명을 달성하게 되었다. 그 기념으로 그동안 미뤄두었던 `기술블로그 구독서비스 개발 후기` 시리즈의 3부를 쓰고자 한다.
 
-{{< image src="/images/daily-dev-blog-3/nice_minion.gif" caption="오예~ 1,000명이다! 땡큐! <br>출처 : https://gfycat.com/ko/leafytorngroundbeetle" width="70%" >}}
+![오예~ 1,000명이다! 땡큐!](/images/daily-dev-blog-3/nice_minion.gif)
+오예~ 1,000명이다! 땡큐! <br>출처 : https://gfycat.com/ko/leafytorngroundbeetle
 
 혹시 전에 내용을 보고자 하면 아래 링크에서 확인할 수 있다.
 
@@ -48,7 +50,8 @@ pool.map(sendMail, email_list)
 > [Heroku](https://www.heroku.com/) 나 [Netlify](https://www.netlify.com/) 같이 서버를 직접 들어가지 않고 앱 형태로 배포하는 식으로 할 수도 있다. 하지만 초기에 이 토이프로젝트를 시작할 때 실 서비스와 최대한 동일한 시스템으로 운영해보고 싶었기 때문에 라즈베리파이에 설치하는 것까지 알아보다 결국 AWS를 사용하기로 하게 되었다.
 그렇다면 AWS 프리티어를 사용하지 않고 별도의 서버를 구매하면 안 될까? 하는 생각도 해봤지만 최소한의 인프라로 최대한의 성능을 내보고 싶은 욕심(?) 때문에 1년간은 프리티어로 운영하고 그다음엔 (혹은 소프트웨어적으로 한계까지 도달한다면) 서버를 구매해서 운영하게 될 것 같다. (적어도 이후에도 이 서비스를 유지한다는 가정하에...)
 
-{{< image src="/images/daily-dev-blog-3/daily-ddb-check.jpg" caption="농부의 마음으로... <br>출처 : http://www.iwithjesus.com/news/articleView.html?idxno=2511" width="70%" >}}
+![농부의 마음으로...](/images/daily-dev-blog-3/daily-ddb-check.jpg)
+농부의 마음으로... <br>출처 : http://www.iwithjesus.com/news/articleView.html?idxno=2511
 
 아침 10시가 되면 자동으로 메일이 잘 발송되었는지, 혹 어제 수집된 것이 아니라 예전에 수집된 내용이 중복 발송된 건 아닌지, 발송은 구독한 사람 전부에게 잘 보내졌는지... 거의 매일같이 Daily-DevBlog 서비스를 살피며 지낸 것 같다. (하루라도 문제가 생기면 밤을 새워서라도 원인을 파악하고 다음 발송에는 정상적으로 발송되도록 수정하기도 했다.)
 
@@ -58,8 +61,8 @@ pool.map(sendMail, email_list)
 만들고 싶은 기능도 많다. 포스팅의 내용을 분석하여 자동으로 기술과 관련되지 않는 글을 제외하는 기능도 만들고 싶고, 자동으로 주요 키워드 (태그)를 만들어 이후에도 태그 기준으로 검색을 통해 보고싶은 글을 뉴스처럼 볼수 있는 기능도 만들고 싶고... 운영을 하다 보니 만들고 싶은 기능은 많지만 기술적인 접근이 어려운 상황이다.
 하지만 가장 중요한 건 새로운 기능 추가보다 안정적으로 매일 아침 10시마다 바로 어제의 글들을 수집하여 구독자들에게 발송하는 것이 가장 중요한 게 아닐까 싶다.
 
-{{< image src="/images/daily-dev-blog-3/subscriber.jpg" caption="구독자수 증가 그래프" width="70%" >}}
-
+![구독자수 증가 그래프](/images/daily-dev-blog-3/subscriber.jpg)
+구독자수 증가 그래프
 
 ## 구독자 1,000명 기념 추가 기능 공개!
 예전부터 1,000명이 되는 시점에 뭔가 이벤트 성으로 새로운 기능을 공개하고 싶어서 준비를 해보았다.

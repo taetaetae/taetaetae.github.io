@@ -130,7 +130,7 @@ tomcat 하위 logs 폴더에 보면 아래 기본 설정에 의해 엑세스 로
 ```
 실제로 테스트를 해보면 다음처럼 9번의 요청을 3대의 톰켓에 골고루 요청된 것을 확인할 수 있다.
 
-{{< image src="/images/apache-load-balancing/apache_lb_test.jpg" caption="" width="80%" >}}
+![](/images/apache-load-balancing/apache_lb_test.jpg)
 
 ## 로드밸런싱을 컨트롤 하기 (jkmanager)
 위에서 알아본 mod_jk 를 활용한 로드밸런싱을 별도의 서버 재시작 없이 `컨트롤`이 가능하다고 한다. 이게 어떤것을 의미하냐면 연동된 톰켓 3대중에 한대를 별도의 서버 셧다운을 하지 않아도 제외시킬수 있으며 반대로 다시 투입도 가능하다는 이야기이다. 이를 활용해보면 서비스 배포를 할 경우 위와 같은 설정이 되어있을때 제외 > 배포 > 투입하는 식으로 서비스가 무중단 상태에서 배포가 될수 있는 효과를 얻을 수 있다.
@@ -160,11 +160,11 @@ worker.jkstatus.type=status
 
 설정에서 볼 수 있듯이 해당 설정은 다른측면에서는 상당히 취약점이 많은 부분이다. 해당 설정이 외부에 노출이 되어있다면 그 컨트롤을 서버 관리자가 아닌 다른 누군가가 할수 있기 때문에 꼭 Allow 설정으로 접근 제한을 해둬야 한다. 이렇게 하고 `서버 IP/jkmanager/` 을 접속해보면 "JK Status Manager" 이라는 문구와 함께 아파치에 연동된 톰켓의 상태를 한눈에 파악할 수 있다.
 
-{{< image src="/images/apache-load-balancing/jk_status_manager.jpg" caption="" width="80%" >}}
+![](/images/apache-load-balancing/jk_status_manager.jpg)
 
 여기서 tomcat1 좌측에 있는 `E`(=edit)를 클릭하고 Activation 값을 "Disabled" 으로 바꿔본 뒤 앞서 테스트한 방법을 다시 해보면 tomcat1 에는 엑세스가 들어오지 않고 9번 엑세스가 골고루 tomca2 와 tomcat3 으로 로드밸런싱이 된것을 확인할 수 있다.
 
-{{< image src="/images/apache-load-balancing/apache_lb_test_jkmanager.jpg" caption="" width="80%" >}}
+![](/images/apache-load-balancing/apache_lb_test_jkmanager.jpg)
 
 ## 마치며
 각 설정값들은 아무리 필자가 설명을 잘 해도 도큐먼트를 따라갈 수 없듯이 실제 각 도큐먼트를 보면서 설정값 하나하나를 조절해보며 운영하고 있는 서비스의 특징과 상황에 맞도록 맞춰가는것이 핵심일것 같다. (본 포스팅은 아주 가볍게 연동만 해보는 형태이고, 각 설정이나 워커들간의 우선순위 로드밸런싱 같은 경우는 직접 설정을 해가면서 확인이 필요하다. )

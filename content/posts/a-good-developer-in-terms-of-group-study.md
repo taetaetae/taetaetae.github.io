@@ -1,5 +1,6 @@
 ---
 title: 그런 개발자로 괜찮은가 - '그룹 스터디' 편
+series: "그런 개발자로 괜찮은가"
 date: 2024-01-07T12:16:21+09:00
 categories:
   - essay
@@ -15,7 +16,8 @@ featuredImage: /images/a-good-developer-in-terms-of-group-study/logo.png
 ### 인원
 　다 그런 건 아니지만 기존 회사 분들과 스터디를 할 때면 아무래도 원래 알던 사이라 바빠서 준비를 못 해오거나 불참을 하는 경우에 "그럴 수도 있지", "괜찮아" 하며 관대해졌던 것 같다. 또는 다양한 의견을 듣자며 10명 이상 진행을 했던 것 같다. 그렇다 보니 스터디 진행에 집중도가 떨어질 수밖에 없었고 모였을 때 이야기하던 사람들만 이야기한다든지, 중도 하차하는 경험도 많았다.
 
-{{< image src="/images/a-good-developer-in-terms-of-group-study/blind.png" caption="블라인드 글에 첨부한 스터디 참여 설문" width="60%" >}}
+![블라인드 글에 첨부한 스터디 참여 설문](/images/a-good-developer-in-terms-of-group-study/blind.png)
+블라인드 글에 첨부한 스터디 참여 설문
 
 　이번 스터디는 직접 '블라인드'라는 익명 커뮤니티를 통해 인원을 모았다. 작년 중순쯤 자바 백엔드 관련된 주제를 스터디 하겠다며 나와 비슷한 연차분들 위주로 모으겠다고 글을 작성했더니 신기하게도 3~40명 되는 분들이나 지원하셨고 그중 오프라인 모임을 고려해서 나 포함 6명 만으로 구성을 하였다.(뭔가 서류 전형 인사담당자가 된 느낌;;) 작은 규모 그리고 새로운 분들과 하게 되니 집중도가 오르는 경험을 할 수 있었고 무엇보다 6명 모두 다른 회사라 각 회사를 대표하는 것 같은 느낌이 들어 스터디 참여에 몰입이나 책임감이 더욱 올랐던 것 같다. 또한 한 주제에 대해 각 회사에서의 경험들을 이야기하다 보니 완전히 다른 시각을 얻을 수 있다는 장점도 있었다.
 
@@ -23,7 +25,8 @@ featuredImage: /images/a-good-developer-in-terms-of-group-study/logo.png
 
 ### 주제와 목표
 
-{{< image src="/images/a-good-developer-in-terms-of-group-study/roadmap.png" caption="배워야 할게 한도 끝도 없는 개발자 세상<br>스터디 목표에 따라 집중해야 할 범위를 좁히자!" width="50%" >}}
+![배워야 할게 한도 끝도 없는 개발자 세상](/images/a-good-developer-in-terms-of-group-study/roadmap.png)
+배워야 할게 한도 끝도 없는 개발자 세상<br>스터디 목표에 따라 집중해야 할 범위를 좁히자!
 
 　처음부터 모니터 받침으로 하기 좋을만한 두꺼운 책은 피했던 것 같다. 가볍게, 스터디원들끼리의 친밀도부터 올려야 한다는 생각으로 너무 딥 다이브 한 기술적인 내용보다는 누구나 한마디 정도 할 수 있을만한 가벼운 책부터 시작했다. 그러면서 최대한 참여도를 올리는데 집중했던 것 같다.
 
@@ -45,8 +48,8 @@ featuredImage: /images/a-good-developer-in-terms-of-group-study/logo.png
 
 ## 기타 여러 장치들
 
-{{< image src="/images/a-good-developer-in-terms-of-group-study/roulette.gif" caption="스터디 중에 가장 쫄깃한 순간 : 발표자 선정<br>출처 : https://quasarzone.com/bbs/qb_humor/views/558834" width="50%" >}}
-
+![스터디 중에 가장 쫄깃한 순간 : 발표자 선정](/images/a-good-developer-in-terms-of-group-study/roulette.gif)
+스터디 중에 가장 쫄깃한 순간 : 발표자 선정<br>출처 : https://quasarzone.com/bbs/qb_humor/views/558834
 
 　스터디 시작 전에 미리 발표할 영역과 담당 인원을 정하게 되면 본인이 담당이 아닌 영역일 땐 스터디의 집중도가 떨어지는 경험을 많이 해왔다. 그래서 모두 해당 영역에 대해 요약/정리를 하여 발표 준비를 해오고 스터디 당일 실시간으로 무작위 룰렛을 돌려 발표자를 선정하는 방식으로 진행했다. (사용하는 무작위 선정 툴 : [네이버 사다리](https://search.naver.com/search.naver?ie=UTF-8&query=%EB%84%A4%EC%9D%B4%EB%B2%84+%EC%82%AC%EB%8B%A4%EB%A6%AC&sm=chr_hty), [룰렛](https://lazygyu.github.io/roulette/)) 정확히는, 발표자를 뽑는다기 보다 오늘 스터디를 진행하는 "호스트"에 더 가깝다. 선정된 호스트는 해당 영역에 대해 발표 또는 리뷰를 하고 토론을 진행한다. 무작위 그리고 토론이라는 장치가 긴장감을 주게 되고 이는 집중도를 올리는데 효과적이라고 생각한다.
 
@@ -58,7 +61,9 @@ featuredImage: /images/a-good-developer-in-terms-of-group-study/logo.png
 　사실 이렇게 오랫동안 유지가 될 줄은 몰랐다. 신기하게도 구성원분들의 조합이 좋아서인지 오랫동안 지속될 수 있었던 것 같고 그러면서 매 스터디마다 회사에서 얻을 수 없었던 꽤 큰 인사이트를 얻기도 했다. 지난 약 6개월 동안 3번의 스터디를 해보니 단순히 책 읽는 것을 넘어서 서로 사례를 이야기하는 과정에서 배우는 게 더 많았던 것으로 기억되어 올해부터는 스터디 과정을 [어딘가](https://github.com/team-json-delivery)에 기록하고자 한다. 이를 바탕으로 스터디 팀 기술 블로그를 만들어 공유하면서 또 다른 인사이트를 얻는 장치로써 활용할 수 있을 것 같고 단순하게 책을 읽는 것을 넘어서 논의하는 시간을 더 많이 가져가며 집단지성의 힘과 기록의 힘, 거기에 공유의 힘까지 더해 스터디의 효과를 극한으로 끌어 올려보고자 한다.
 
 ## 마치며
-{{< image src="/images/a-good-developer-in-terms-of-group-study/study.jpeg" caption="사람 살려<br>출처 : https://www.fnnews.com/news/201112141617440705" width="80%" >}}
+
+![사람 살려](/images/a-good-developer-in-terms-of-group-study/study.jpeg)
+사람 살려<br>출처 : https://www.fnnews.com/news/201112141617440705
 
 　바빠 죽겠는데 사람들끼리 스터디를 어떻게 할 수 있느냐고 누군가 묻는다면 질문 속에 답이 있다고 말하고 싶다. 즉, 바빠 죽겠으니 혼자 무언가를 공부하는데 꾸준하게 지속하기 어려우니 다른 사람들과 규칙을 만들어 가면서라도 스터디를 진행하고 있다.(그렇지 않고서는 도태되는 불안함을 이겨내기 힘들기에)
 

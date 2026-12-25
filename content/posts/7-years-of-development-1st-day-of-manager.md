@@ -18,11 +18,13 @@ images :
 
 하루는 팀장님과의 면담 중에 "이제는 마냥 눈앞에 있는 개발만 할 것이 아니다. 기술을 좀 더 깊게 들여다보는 자리와 사람을 관리하며 주어진 과제를 진행하는 자리, 둘 중 선택해야 하는 시기가 온 것 같다. 더 높고 더 멀리, 그리고 더 넓게 볼 줄 알아야 한다."라는 말씀을 듣게 된다. 어느덧 "그 시점"이 다가온 것이다. 개인적으로 필자는 팀장님이 말씀하신 두 가지 중 전자에 좀 더 가깝게 다가가고 싶다. 그만큼 오래오래 "실무 개발"을 하고 싶고, 또 그만큼 개발이 재밌기 때문이다. 아직도 눈앞의 문제를 해결하기 위해 개발하며 시간 가는 줄 모를 만큼 밤을 새우는 게 재미있는 걸 보면...
 
-{{< image src="/images/7-years-of-development-1st-day-of-manager/chiken.jpg" caption="요리하는 걸 좋아하지만 이상하게 치킨집은 하고 싶지 않다. <br>출처 : https://catapult.tistory.com/entry/%EC%B9%98%ED%82%A8%EC%A7%91%EC%9D%B4%EB%82%98-%EC%B0%A8%EB%A0%A4%EC%95%BC%EC%A7%80" width="80%" >}}
+![요리하는 걸 좋아하지만 이상하게 치킨집은 하고 싶지 않다.](/images/7-years-of-development-1st-day-of-manager/chiken.jpg)
+요리하는 걸 좋아하지만 이상하게 치킨집은 하고 싶지 않다. <br>출처 : https://catapult.tistory.com/entry/%EC%B9%98%ED%82%A8%EC%A7%91%EC%9D%B4%EB%82%98-%EC%B0%A8%EB%A0%A4%EC%95%BC%EC%A7%80
 
 어느 날 SNS 피드에 개발 관련된 소식들을 받아보다가 [개발 7년차. 매니저 1일차](https://book.naver.com/bookdb/book_detail.nhn?bid=16240506)라는 제목의 책을 보게 된다. 뭐야, 이거 내 이야기 아니야? 하며 귀신에 홀린 듯 사서 읽어보려는 찰나, 마침 한빛미디어 에서 주최하는 [나는 리뷰어다](http://www.hanbit.co.kr/event/current/current_event_view.html?hbe_idx=127) 라는 이벤트를 발견하게 된다. 결국 리뷰어에 당첨이 되고 운 좋게 해당 책을 받아볼 수 있었다. (이 책을 읽게 해준 한빛미디어 측에게 이 글로나마 감사의 인사를 전하고 싶다.)
 
-{{< image src="/images/7-years-of-development-1st-day-of-manager/book.jpg" caption="필자의 SNS를 장식했던 '개발 7년차, 매니저 1일차'" width="80%" >}}
+![필자의 SNS를 장식했던 '개발 7년차, 매니저 1일차'](/images/7-years-of-development-1st-day-of-manager/book.jpg)
+필자의 SNS를 장식했던 '개발 7년차, 매니저 1일차'
 
 이번 포스팅에서는 우선 책에 대한 리뷰를 간단히 적어보고 거기에 필자의 생각을 조금 더 얹어보고 싶다. 필자를 두고 만들어진 책 같아서 아직도 책 표지만 봐도 신기하고 설렌다. 일단 책 표지나 제목이 맘에 든 건 감출 수 없는 사실이다.
 
@@ -39,7 +41,8 @@ images :
 ## 기타.
 특이한 건, 책 맨 뒤에 보면 키워드를 다시 찾아서 읽어볼 수 있도록 "찾아보기" 코너가 있어서 언제든지 위기 상황(?)에서 가이드처럼 활용해 볼 만한 부분인 것 같아 좋았고, 시간이 지나고 정말 "관리자"가 된다면 다시 한번 처음부터 정독을 하며 보다 나은 "관리자"가 되어보고 싶은 맘도 들었다.
 
-{{< image src="/images/7-years-of-development-1st-day-of-manager/book_point.jpg" caption="정곡을 찌르는 문구들, 사실 이것 말고도 무궁무진하다." width="80%" >}}
+![정곡을 찌르는 문구들, 사실 이것 말고도 무궁무진하다.](/images/7-years-of-development-1st-day-of-manager/book_point.jpg)
+정곡을 찌르는 문구들, 사실 이것 말고도 무궁무진하다.
 
 ## 기억에 남는 매니저.
 짧은 개발자 경력 중에 필자가 만나보았던 "매니저" 중 그래도 괜찮았다고 생각나는 분은 세분 정도다.
@@ -49,7 +52,8 @@ images :
 
 물론 다른 분들도 필자에게 영향력이 있던 분들이지만, 필자가 생각하는 바라직한 "매니저"의 역할은 팀이 목표에 방해요소를 최대한 줄이고 팀원들의 성장을 도와주며 비로소 나아가고자 하는 방향을 명확하고 신뢰 있는 말과 행동이라 생각한다. 
 
-{{< image src="/images/7-years-of-development-1st-day-of-manager/boss_leader.jpg" caption="워낙에 유명한 짤이라 다른 미사여구가 필요 없지 않을까 싶다. <br>출처 : https://twitter.com/hazaraouad/status/451603771869900800" width="50%" >}}
+![워낙에 유명한 짤이라 다른 미사여구가 필요 없지 않을까 싶다.](/images/7-years-of-development-1st-day-of-manager/boss_leader.jpg)
+워낙에 유명한 짤이라 다른 미사여구가 필요 없지 않을까 싶다. <br>출처 : https://twitter.com/hazaraouad/status/451603771869900800
 
 ## 마치며
 "매니저"라는 안 좋은 인식을 벗어나게 해줄 내용들이 정말 많이 있고 필자 또한 "오랫동안 개발만 하고 싶어"라는 생각을 조금 달리해볼 수 있는 안경을 쓰게 해준 것 같아 좋았던 책이다.

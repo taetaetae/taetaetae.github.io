@@ -39,15 +39,17 @@ id_rsa  id_rsa.pub
 ```
 개인키(id_rsa)는 젠킨스에 설정해준다. (처음부터 끝까지 복사, 첫줄 마지막줄 빼면 안된다... )
 
-{{< image src="/images/github-with-jenkins/ssh_jenkins.png" src_l="/images/github-with-jenkins/ssh_jenkins.png" caption="젠킨스에 SSH 개인키 설정" >}}
+![젠킨스에 SSH 개인키 설정](/images/github-with-jenkins/ssh_jenkins.png)
+젠킨스에 SSH 개인키 설정
 
 그 다음 공개키(id_rsa.pub)는 Github에 설정을 해준다.
 
-{{< image src="/images/github-with-jenkins/ssh_github.png" src_l="/images/github-with-jenkins/ssh_github.png" caption="Github에 SSH 공개키 설정" >}}
+![Github에 SSH 공개키 설정](/images/github-with-jenkins/ssh_github.png)
+Github에 SSH 공개키 설정
 
 이렇게 한뒤 Jenkins 에서 임의로 job을 생성하고 job 설정 > 소스코드 관리 에서 git 부분에 아래처럼 테스트를 해서 정상적으로 연동이 된것을 확인한다. `Credentials` 값을 위에서 설정한 개인키로 설정하고, repo 주소를 SSH용으로 적었을때 에러가 안나오면 성공한것이다.
 
-{{< image src="/images/github-with-jenkins/ssh_complete.png" src_l="/images/github-with-jenkins/ssh_complete.png" caption="정상 연결되면 Jenkins 오류도 없고, github SSH 키에 녹색불이 들어온다." >}}
-
+![정상 연결되면 Jenkins 오류도 없고, github SSH 키에 녹색불이 들어온다.](/images/github-with-jenkins/ssh_complete.png)
+정상 연결되면 Jenkins 오류도 없고, github SSH 키에 녹색불이 들어온다.
 
 끝~

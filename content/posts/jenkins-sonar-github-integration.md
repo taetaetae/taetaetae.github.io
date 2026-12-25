@@ -31,7 +31,8 @@ images :
 ## 기본 컨셉
 전체적인 컨셉은 다음 그림과 같다.
 
-{{< image src="/images/jenkins-sonar-github-integration/concept.png" src_l="/images/jenkins-sonar-github-integration/concept.png" caption="전체 컨셉" >}}
+![전체 컨셉](/images/jenkins-sonar-github-integration/concept.png)
+전체 컨셉
 
 1. IDE에서 코드수정을 하고 remote 저장소에 commit & push를 한다. 
   그 다음 github에서 master(혹은 stable한 branch)에 대해 작업 branch를 PullRequest 올린다.
@@ -68,7 +69,8 @@ Started SonarQube.
 기본적으로 9000포트를 사용하고 있으니 다른포트를 사용하고자 한다면 /sonarqube-6.7.1/conf/sonar.properties 내 `sonar.web.port=9000` 을 수정해주면 된다. (SonarQube도 Elasticsearch를 사용하구나...) 
 설치후 실행을 한뒤 `서버IP:9000`을 접속해보면 아래 화면처럼 나온다. (혹시 접속이 안된다거나 서버가 실행이 안된다면 `./sonar.sh console`로 로그를 보면 문제해결에 도움이 될수도 있다. )
 
-{{< image src="/images/jenkins-sonar-github-integration/sonar_main.png" src_l="/images/jenkins-sonar-github-integration/sonar_main.png" caption="SonarQube 메인화면" >}}
+![SonarQube 메인화면](/images/jenkins-sonar-github-integration/sonar_main.png)
+SonarQube 메인화면
 
 ## SonarQube Scanner 설치
 소스를 연동시켜 정적분석을 하기 위해서는 SonarQube Scanner 라는게 필요하다고 한다. 아래 url에서 다운받아 적절한 곳에 압축을 풀어두자.
@@ -98,15 +100,18 @@ jenkins 설치를 완료 한 후 필요한 플러그인을 추가로 설치해�
 처음 jenkins를 실행하면 이런저런 설정을 하는데 특별한 설정 변경없이 next버튼을 연신 눌러면 설치가 완료 되고, SonarQube를 사용하기 위해 `SonarQube Scanner for Jenkins`라는 플러그인을 설치해주자. (이건 각 버전마다 궁합(?)이 안맞을수도 있으니 확인이 필요할수도 있다. 내가 설치한 버전은 jenkins 2.89, SonarQube Plugin 2.6.1이다.)
 설치를 하면 jenkins > configure 에서 `SonarQube servers`정보를 등록해준다.
 
-{{< image src="/images/jenkins-sonar-github-integration/jenkins_sonarqube_config.png" src_l="/images/jenkins-sonar-github-integration/jenkins_sonarqube_config.png" caption="SonarQube 젠킨스 설정" >}}
+![SonarQube 젠킨스 설정](/images/jenkins-sonar-github-integration/jenkins_sonarqube_config.png)
+SonarQube 젠킨스 설정
 
 authentication token 은 SonarQube에 처음 접속했을때 아래화면을 볼수 있는데, 여기서 authentication token을 발급받을수 있다. 또한 language 와 build 방법을 선택하자. (이부분은 나중에 변경이 가능하니 개발상황에 맞춰서 설정하면 될듯하다.)
 
-{{< image src="/images/jenkins-sonar-github-integration/authentication.png" src_l="/images/jenkins-sonar-github-integration/authentication.png" caption="authentication token 발급" >}}
+![authentication token 발급](/images/jenkins-sonar-github-integration/authentication.png)
+authentication token 발급
 
 그 다음 jenkins > configureTools 에서 SonarQube scanner 정보를 다음 화면과 같이 등록해준다.
 
-{{< image src="/images/jenkins-sonar-github-integration/jenkins_sonarqube_scanner.png" src_l="/images/jenkins-sonar-github-integration/jenkins_sonarqube_scanner.png" caption="SonarQube scanner 젠킨스 설정" >}}
+![SonarQube scanner 젠킨스 설정](/images/jenkins-sonar-github-integration/jenkins_sonarqube_scanner.png)
+SonarQube scanner 젠킨스 설정
 
 우선 여기까지 하면 jenkins 와 SonarQube 연동은 된걸로 보면 된다.
 
@@ -154,7 +159,8 @@ SonarQube job을 작성할 차례다. 1번 job에서 파라미터를 보내주�
 
 이 job에서는 SonarQube 분석이 되는데, 해당 repo에 대한 접근권한이 있어야 하기 때문에 앞서 설정한 `Github과 Jenkins 연동` 방법으로 Repository 와 Credentials 을 지정해주고, 브랜치 경로 또한 파라미터로 받은 값으로 지정해 준다.
 
-{{< image src="/images/jenkins-sonar-github-integration/jenkins_config_source.png" src_l="/images/jenkins-sonar-github-integration/jenkins_config_source.png" caption="소스코드 관리 설정" >}}
+![소스코드 관리 설정](/images/jenkins-sonar-github-integration/jenkins_config_source.png)
+소스코드 관리 설정
 
 마지막으로 최종 목적이였던 SonarQube 분석을 할 차례인데, 이번에 SonarQube가 버전업이 되면서 java 기분 .java 파일만 가지고 하는게 아니라 .java파일을 컴파일 하면 나오는 .class파일 경로를 필수로 지정해줘야 한다고 한다. (예전에는 .class 파일 경로를 지정하지 않아도 되었는데 홈페이지 설명에 의하면 바이너리 파일까지 같이 분석하게 되면 분석 신뢰도가 높아진다고 한다.)
 https://docs.sonarqube.org/display/PLUG/Java+Plugin+and+Bytecode
@@ -163,7 +169,8 @@ https://docs.sonarqube.org/display/PLUG/Java+Plugin+and+Bytecode
 
 그래서 결국 컴파일을 한 뒤에 SonarQube 분석을 하면 되겠다. 
 
-{{< image src="/images/jenkins-sonar-github-integration/build_sonarqube_config.png" src_l="/images/jenkins-sonar-github-integration/build_sonarqube_config.png" caption="빌드 및 SonarQube 분석 설정" >}}
+![빌드 및 SonarQube 분석 설정](/images/jenkins-sonar-github-integration/build_sonarqube_config.png)
+빌드 및 SonarQube 분석 설정
 
 SonarQube 설정파일은 다음과 같다.
 ```
@@ -187,12 +194,14 @@ sonar.java.binaries=target/classes # 빌드 결과물 경로
 ```
 
 이렇게 긴~~과정을 거치고 나면 pullRequest 를 올릴때마다 아래 그림처럼 수정한 파일에 대해서 자동으로 분석을 하여 알려준다. 
-{{< image src="/images/jenkins-sonar-github-integration/sonar_result_report.png" src_l="/images/jenkins-sonar-github-integration/sonar_result_report.png" caption="SonarQube 분석결과" >}}
 
+![SonarQube 분석결과](/images/jenkins-sonar-github-integration/sonar_result_report.png)
+SonarQube 분석결과
 
 또한 분석결과에 따라 (이 부분은 SonarQube 설정으로 조정이 가능할것같다) merge 가 가능/불가능이 조정되어 진다. 
 
-{{< image src="/images/jenkins-sonar-github-integration/sonar_result.png" src_l="/images/jenkins-sonar-github-integration/sonar_result.png" caption="SonarQube 분석 중 critical 항목이 없어서 merge 가능한 화면" >}}
+![SonarQube 분석 중 critical 항목이 없어서 merge 가능한 화면](/images/jenkins-sonar-github-integration/sonar_result.png)
+SonarQube 분석 중 critical 항목이 없어서 merge 가능한 화면
 
 ## 마치며
 반복적인 일에 대해서 자동화 구성을 한다는것은 참 의미있는 일인것 같다. 팀내 이런 구성을 도입하구서 획기적으로 코드 품질이 나아지진 않았지만 자칫 잘못해서 merge가 되는 위험한 코드들은 어느정도 SonarQube가 잡아주는것 같다. 사족이지만, 이렇게 적고나니 간단한데 이런 구성에 대한 정보를 알기까지는 엄청난 시간이 들었기에... 오랜만의 포스팅에 대한 뿌듯함을 다시한번 느낀다.

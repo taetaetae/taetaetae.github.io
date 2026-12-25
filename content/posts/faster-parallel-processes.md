@@ -30,7 +30,8 @@ images :
 
 우선, 알람이 사용자에게 전달되기까지의 큰 흐름은 다음과 같다.
 
-{{< image src="/images/faster-parallel-processes/push_process.jpg" src_l="/images/faster-parallel-processes/push_process.jpg" caption="알림 프로세스" >}}
+![알림 프로세스](/images/faster-parallel-processes/push_process.jpg)
+알림 프로세스
 
   1. 서비스에서 보낼 대상과 보낼 정보를 조합하여 
   2. 사내 푸시 발송 플랫폼인 사내 발송 플랫폼에게 전달을 하면 플랫폼에 따라 발송이 되고
@@ -38,7 +39,8 @@ images :
 
 간단하게 "병렬로 발송하면 되지 않을까?"라는 필자의 생각이 부끄러워질 정도로 이미 redis, rabbitMQ 를 활용해서 아래 그림처럼 병렬 프로세스로 구성되어 있었다.
 
-{{< image src="/images/faster-parallel-processes/legacy_structure.jpg" src_l="/images/faster-parallel-processes/legacy_structure.jpg" caption="기존 구조" >}}
+![기존 구조](/images/faster-parallel-processes/legacy_structure.jpg)
+기존 구조
 
   1. 라이브가 시작되거나 VOD가 오픈될 경우 api가 호출이 되고 다시 배치 서버에게 영상의 고유번호를 전달
   2. 전달받은 영상의 고유번호를 rabbitMQ의 수신자 조회 Queue에 produce
@@ -55,7 +57,8 @@ images :
 
 기존에 구성하셨던 분들도 수많은 시행착오와 고민을 하시며 구성하셨을 텐데 더 이상 어떻게 더 빠르게 보낼 수 있을까 하는 부담감과 자칫 알림이 잘못 발송되기라도 한다면(장애가 발생한다면) 그 수많은 사용자들의 불만 화살 과녁이 필자가 되어야 한다는 압박감이 개선 시작 전부터 머릿속을 휘감고 있었던 찰나에
 
-{{< image src="/images/faster-parallel-processes/goal.jpg" src_l="/images/faster-parallel-processes/goal.jpg" caption="답정너" >}}
+![답정너](/images/faster-parallel-processes/goal.jpg)
+답정너
 
 라는 불가능할 것만 같은 목표가 ([답정너](https://ko.dict.naver.com/#/entry/koko/5e83a17fa0064cc0bb6879031f4d32a2) 마냥) 정해지며 그렇게 푸시 개선 프로젝트가 시작되었다. 결국 **사내 발송 플랫폼에게 얼마나 더 빨리 보낼수 있는가** 가 개선 포인트 라고 할수 있겠다.
 
@@ -86,7 +89,8 @@ images :
   발송 triggering 을 배치(jenkins)에서 하고 있었다. api에서 jenkins remote api로 호출이 되면 기본적으로 약 20~30초가량의 인스턴스 구동시간이 존재하게 되는데 이 시간 또한 불필요한 프로세스라고 생각되어 api가 바로 수신자 조회 Queue에 produce 하는 식으로 구조를 변경하였다.
 
 
-{{< image src="/images/faster-parallel-processes/improvement_2.jpg" src_l="/images/faster-parallel-processes/improvement_2.jpg" caption="2차 개선" >}}
+![2차 개선](/images/faster-parallel-processes/improvement_2.jpg)
+2차 개선
 
   1. api에서 바로 수신자 조회 분할 Queue로 produce
   2. 수신자 조회 분할 모듈에서 consume을 하고 적당한 크기로 start index, end index를 구분하여 다시 수신자 조회 Queue로 produce
@@ -113,7 +117,7 @@ images :
   몇 차례 속도 개선을 하는 필자를 보고 팀원 분들이 짠하게(?) 느끼셨는지 아이디어를 하나 건네주셨다. 그건 바로 db에서 user를 조회할 때 병렬 조회하는 것을 다시 병렬 조회하는 것.
   db에 채널별 구독자 테이블에는 user가 오름차순으로 정렬되어 있다 보니 큰 단위로 나눌수가 있고, 다시 이를 작은 단위로 분할하여 조회가 가능했던 것이었다. 대신, 나누는 단위가 적당해야 하고(테스트를 통해서 찾아내야...) user가 꽉 찬(?) 그룹이 있는가 반면 비어있는 그룹이 있을 수가 있다. 그림으로 그려보면 다음과 같다.
 
-  {{< image src="/images/faster-parallel-processes/user.jpg" src_l="/images/faster-parallel-processes/user.jpg" caption="" >}}
+![](/images/faster-parallel-processes/user.jpg)
 
   - 1단계 : 첫 번째 user가 1, 마지막 user가 300만이라고 가정할 때 큰 단위(10만)로 분할합니다.
     예 ) 0~100,000 / 100,000~200,000 / ... / 2,900,000~3,000,000
@@ -122,7 +126,7 @@ images :
 
   이렇게 하고서 반영을 해보니 속도가 빨라진 대신 redis 가 부하를 많이 받게 되어 다른 모듈에서 redis 를 사용하는 곳에서 지연이 발생하게 되었습니다. 모니터링 툴인 pinpoint에 롯데타워가 뙇..
 
-  {{< image src="/images/faster-parallel-processes/pinpoint.jpg" src_l="/images/faster-parallel-processes/pinpoint.jpg" caption="" >}}
+![](/images/faster-parallel-processes/pinpoint.jpg)
 
   결국 알림 속도를 빠르게 한답시고 서비스 전체가 사용하는 공용 redis에 지연이 발생하게 되어버린 것이었다. 개선을 함에 있어 서비스 영향도를 리스트업 하고, 조금이라도 문제가 생길것 같은 부분을 고려해야 하는 교훈을 얻을수 있었다.
 - redis 파티셔닝
@@ -131,15 +135,15 @@ images :
 - 채널간의 발송 타이밍 해소
   여러 채널을 동시에 보내다 보니 아주 간헐적으로 중복 알림이 발생하게 되었다. 이유는 지금까지 프로세스를 보면 여러 단계의 병렬 프로세스가 있는데 각 프로세스별 순서 보장이 안되고 각자 진행되기 때문에 중복체크 키에 들어가기 전에 다른 프로세스에서 먼저 중복체크를 하고 발송을 해버리면 중복으로 발송이 되어버리던 것이었다. 간단히 그림으로 설명해보면...
 
-  {{< image src="/images/faster-parallel-processes/rabbitmq.jpg" src_l="/images/faster-parallel-processes/rabbitmq.jpg" caption="" >}}
+![](/images/faster-parallel-processes/rabbitmq.jpg)
 
   위 그림에서 1,2,3,4,5 가 동시에 발송을 시작한다고 가정했을 때 그 다음은 2번이 먼저 진행될 수도 있고 5번이 먼저 진행될 수도 있게 된니다. 그렇기 때문에 매번 중복 알림이 발생되는 건 아니었지만 아주아주 간헐적으로 발생하게 되었다.
   이 문제는 간단히 채널별로 병렬 조회 하는 부분에서, 1초마다 발송 대상수(redis 를 활용하여 로깅 목적으로 발송 대상수를 트래킹하고 있다.)가 변하지 않을 경우 한 채널에 대해 발송이 완료되었다고 간주하고 그 다음 채널을 발송하는 방법으로 해결하였다.
 
 이렇게 거듭된 개선을 거쳐 정리된 최종 구조는 다음과 같다.
 
-{{< image src="/images/faster-parallel-processes/improvement_3.jpg" src_l="/images/faster-parallel-processes/improvement_3.jpg" caption="3차 개선. a.k.a. 최종 구조" >}}
-
+![3차 개선. a.k.a. 최종 구조](/images/faster-parallel-processes/improvement_3.jpg)
+3차 개선. a.k.a. 최종 구조
 
   1. 채널별로 큰 단위로 index를 파티셔닝 하여 병렬 조회할 수 있도록 한다.
     1-1. 첫 consumer는 채널을 채널 간의 알림 발송 진행을 담당해주고,

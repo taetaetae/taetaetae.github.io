@@ -1,5 +1,6 @@
 ---
 title: 그런 개발자로 괜찮은가 - '문화' 편
+series: "그런 개발자로 괜찮은가"
 date: 2020-06-21 17:22:09
 categories:
   - essay
@@ -21,7 +22,8 @@ images :
 
 　여러 가지 중요한 요소들 중 가장 첫 번째로 떠오르는 키워드는 바로 문화(Culture)가 아닐까 싶다. 그럼 왜 문화가 개발자에게 중요하고 어떤 식으로 문화를 만들어 가는 게 좋을지에 대해 정리해보고자 한다.
 
-{{< image src="/images/a-good-developer-in-terms-of-culture/dailymetting.jpg" caption="각 팀에 맞는 문화는 모두를 성장시킬 수 있다. <br>출처 : https://steemkr.com/kr-dev/@dreamisnowhere/5squ7b" width="50%" >}}
+![각 팀에 맞는 문화는 모두를 성장시킬 수 있다.](/images/a-good-developer-in-terms-of-culture/dailymetting.jpg)
+각 팀에 맞는 문화는 모두를 성장시킬 수 있다. <br>출처 : https://steemkr.com/kr-dev/@dreamisnowhere/5squ7b
 
 　개발자라는 직업을 가지고 있는 분들 중에 프리랜서나 1인 스타트업을 운영하는 분들은 제외하고. 대부분의 사람들은 여러 명과 함께 공동의 목표를 달성하기 위한 "팀"이라는 단위에 소속되어 개발을 하고 있다. 야근을 매일 밥 먹듯이 하는 조직도 있을 테고 이른바 워라벨을 잘 지키며 듣기만 해도 반가운 소리인 "칼퇴"를 밥 먹듯이 하는 조직도 있을 테고. 여기서 말하고자 함은 이러한 야근 vs 칼퇴처럼 "근무 시간의 양"에 대해 이야기하려는 건 아니다. 회사, 더 깊게는 팀 내에서 어떤 문화 안에서 개발자로 살아가고 있는지에 대해 이야기하려 한다.
 
