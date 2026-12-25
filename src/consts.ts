@@ -14,8 +14,6 @@ export const SITE = {
 export const SOCIALS = [
   { label: 'GitHub', href: 'https://github.com/taetaetae' },
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/taetaetae' },
-  { label: 'Instagram', href: 'https://www.instagram.com/_taetaetae' },
-  { label: 'Facebook', href: 'https://www.facebook.com/taetaetae0' },
   { label: 'Email', href: 'mailto:taetaetae_@naver.com' },
   { label: 'RSS', href: '/index.xml' },
 ];
