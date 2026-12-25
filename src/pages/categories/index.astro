@@ -1,0 +1,8 @@
+---
+import TermIndex from '../../components/TermIndex.astro';
+import { getPosts, groupByTerm } from '../../lib/posts';
+
+const terms = groupByTerm(await getPosts(), (post) => post.categories);
+---
+
+<TermIndex kind="카테고리" base="/categories/" terms={terms} />

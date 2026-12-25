@@ -1,7 +1,7 @@
+node_modules/
+dist/
+.astro/
+.cache/
 /public/
+resources/
 .DS_Store
-resources/_gen/
-content/.DS_Store
-static/.DS_Store
-static/images/.DS_Store
-content/.DS_Store

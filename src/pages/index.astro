@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+import PostList from '../components/PostList.astro';
+import { getPosts } from '../lib/posts';
+import { HOME_POST_COUNT, INTRO_LINK_LABELS, SITE, SOCIALS } from '../consts';
+
+const posts = await getPosts();
+const introLinks = SOCIALS.filter(({ label }) => INTRO_LINK_LABELS.includes(label));
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Blog',
+  name: SITE.title,
+  description: SITE.description,
+  url: SITE.url,
+  inLanguage: 'ko',
+  author: { '@type': 'Person', name: SITE.author, url: SITE.authorUrl },
+};
+---
+
+<Base path="/" jsonLd={jsonLd}>
+  <div class="narrow">
+    <section class="intro">
+      <img src={SITE.avatar} alt={`${SITE.author} 프로필 사진`} width="88" height="88" />
+      <div>
+        <h1>{SITE.title}</h1>
+        <p class="role">{SITE.role}</p>
+        <p class="lead">{SITE.description}</p>
+        <ul class="link-row">
+          {
+            introLinks.map(({ label, href }) => (
+              <li>
+                <a href={href}>{label}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">최근 글 <span>{posts.length}</span></h2>
+      <PostList posts={posts.slice(0, HOME_POST_COUNT)} />
+      <a class="more-link" href="/posts/">전체 글 {posts.length}편 보기</a>
+    </section>
+  </div>
+</Base>

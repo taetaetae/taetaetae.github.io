@@ -1,0 +1,30 @@
+---
+import { thumbnailPath, type Post } from '../lib/posts';
+
+interface Props {
+  posts: Post[];
+}
+
+const { posts } = Astro.props;
+---
+
+<ol class="post-list">
+  {
+    posts.map((post) => {
+      const thumbnail = thumbnailPath(post);
+      return (
+        <li>
+          <a class="post-card" href={post.path}>
+            <div>
+              <time datetime={post.dateText}>{post.dateText.replaceAll('-', '.')}</time>
+              {post.categories.length > 0 && <span class="meta"> · {post.categories.join(', ')}</span>}
+              <h3>{post.title}</h3>
+              <p>{post.excerpt}</p>
+            </div>
+            {thumbnail && <img src={thumbnail} alt="" width="168" height="112" loading="lazy" decoding="async" />}
+          </a>
+        </li>
+      );
+    })
+  }
+</ol>

@@ -1,0 +1,303 @@
+---
+import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
+import '../styles/global.css';
+import { ADSENSE, ANALYTICS, SITE, SOCIALS } from '../consts';
+
+interface Props {
+  title?: string;
+  description?: string;
+  path: string;
+  image?: string;
+  article?: { publishedTime: string; tags: string[]; section?: string };
+  jsonLd?: Record<string, unknown>;
+  noindex?: boolean;
+}
+
+const { title, description = SITE.description, path, image, article, jsonLd, noindex } = Astro.props;
+const pageTitle = title ? `${title} - ${SITE.title}` : SITE.title;
+const canonical = new URL(path, SITE.url).href;
+const absoluteImage = new URL(image ?? '/og/site.png', SITE.url).href;
+const navigation = [
+  { label: '글', href: '/posts/' },
+  { label: '태그', href: '/tags/' },
+  { label: '카테고리', href: '/categories/' },
+];
+const isCurrent = (href: string) => path.startsWith(href);
+---
+
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>
+      (() => {
+        const stored = localStorage.getItem('theme');
+        const system = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.dataset.theme = stored ?? system;
+      })();
+    </script>
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={SITE.author} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" type="application/rss+xml" title={SITE.title} href="/index.xml" />
+    <link rel="sitemap" href="/sitemap.xml" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)" />
+
+    <meta property="og:site_name" content={SITE.title} />
+    <meta property="og:title" content={title ?? SITE.title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={absoluteImage} />
+    <meta property="og:locale" content={SITE.locale} />
+    <meta property="og:type" content={article ? 'article' : 'website'} />
+    {
+      article && (
+        <>
+          <meta property="article:published_time" content={article.publishedTime} />
+          <meta property="article:author" content={SITE.author} />
+          {article.section && <meta property="article:section" content={article.section} />}
+          {article.tags.map((tag) => <meta property="article:tag" content={tag} />)}
+        </>
+      )
+    }
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title ?? SITE.title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={absoluteImage} />
+    {jsonLd && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+
+    <script
+      is:inline
+      async
+      src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE.client}`}
+      crossorigin="anonymous"></script>
+    {
+      ANALYTICS.gaMeasurementId && (
+        <>
+          <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${ANALYTICS.gaMeasurementId}`} />
+          <script is:inline define:vars={{ id: ANALYTICS.gaMeasurementId }}>
+            window.dataLayer = window.dataLayer || [];
+            function gtag() {
+              dataLayer.push(arguments);
+            }
+            gtag('js', new Date());
+            gtag('config', id);
+          </script>
+        </>
+      )
+    }
+  </head>
+  <body>
+    <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+    <header class="site-header">
+      <div class="container bar">
+        <a class="brand" href="/" aria-label={SITE.title}>
+          <span class="brand-full">{SITE.title}</span>
+          <span class="brand-short">{SITE.shortTitle}</span>
+        </a>
+        <nav class="site-nav" aria-label="주요 메뉴">
+          {
+            navigation.map(({ label, href }) => (
+              <a href={href} aria-current={isCurrent(href) ? 'page' : undefined}>
+                {label}
+              </a>
+            ))
+          }
+        </nav>
+        <div class="header-actions">
+          <button class="icon-button" type="button" data-search-open aria-label="검색">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <circle cx="11" cy="11" r="7"></circle>
+              <path d="m20 20-3.5-3.5"></path>
+            </svg>
+          </button>
+          <button class="icon-button" type="button" data-theme-toggle aria-label="밝은 화면과 어두운 화면 전환">
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <span>© {SITE.since}–{new Date().getFullYear()} {SITE.author}</span>
+        <ul class="link-row">
+          {
+            SOCIALS.map(({ label, href }) => (
+              <li>
+                <a href={href} rel={href.startsWith('http') ? 'me noopener' : undefined}>
+                  {label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </footer>
+
+    <dialog class="search" id="search" aria-label="글 검색">
+      <div class="search-head">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="m20 20-3.5-3.5"></path>
+        </svg>
+        <input type="search" id="search-input" placeholder="제목이나 본문 내용으로 검색" autocomplete="off" aria-label="검색어" />
+        <button class="search-close" type="button" data-search-close>닫기</button>
+      </div>
+      <p class="search-status" id="search-status" role="status"></p>
+      <ol class="search-results" id="search-results"></ol>
+    </dialog>
+
+    <dialog class="lightbox" id="lightbox" aria-label="이미지 크게 보기">
+      <img alt="" />
+    </dialog>
+
+    <script>
+      const root = document.documentElement;
+
+      document.querySelector('[data-theme-toggle]')?.addEventListener('click', () => {
+        const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        root.dataset.theme = next;
+        localStorage.setItem('theme', next);
+        document.dispatchEvent(new CustomEvent('themechange', { detail: next }));
+      });
+
+      const search = document.querySelector<HTMLDialogElement>('#search')!;
+      const input = document.querySelector<HTMLInputElement>('#search-input')!;
+      const results = document.querySelector<HTMLOListElement>('#search-results')!;
+      const status = document.querySelector<HTMLParagraphElement>('#search-status')!;
+      const hint = '검색어를 입력하면 제목과 본문에서 찾아 드립니다.';
+      let pagefind: any;
+      let latestQuery = '';
+
+      const loadPagefind = async () => {
+        if (pagefind) return pagefind;
+        const location = '/pagefind/pagefind.js';
+        pagefind = await import(/* @vite-ignore */ location);
+        await pagefind.init();
+        return pagefind;
+      };
+
+      const openSearch = () => {
+        if (search.open) return;
+        status.textContent = hint;
+        search.showModal();
+        input.focus();
+        input.select();
+        loadPagefind().catch(() => {
+          status.textContent = '검색 색인을 불러오지 못했습니다. 빌드된 사이트에서만 검색할 수 있습니다.';
+        });
+      };
+
+      const renderResults = (items: any[]) => {
+        results.replaceChildren(
+          ...items.map((item) => {
+            const row = document.createElement('li');
+            const link = document.createElement('a');
+            const title = document.createElement('strong');
+            const excerpt = document.createElement('span');
+            link.href = item.url;
+            title.textContent = item.meta?.title ?? item.url;
+            excerpt.innerHTML = item.excerpt;
+            link.append(title, excerpt);
+            row.append(link);
+            return row;
+          }),
+        );
+      };
+
+      const runSearch = async () => {
+        const query = input.value.trim();
+        latestQuery = query;
+        if (!query) {
+          results.replaceChildren();
+          status.textContent = hint;
+          return;
+        }
+        try {
+          const engine = await loadPagefind();
+          const response = await engine.debouncedSearch(query, {}, 150);
+          if (!response || latestQuery !== query) return;
+          const items = await Promise.all(response.results.slice(0, 10).map((result: any) => result.data()));
+          if (latestQuery !== query) return;
+          renderResults(items);
+          status.textContent = items.length ? '' : `'${query}'에 해당하는 글을 찾지 못했습니다.`;
+        } catch {
+          status.textContent = '검색 색인을 불러오지 못했습니다. 빌드된 사이트에서만 검색할 수 있습니다.';
+        }
+      };
+
+      document.querySelector('[data-search-open]')?.addEventListener('click', openSearch);
+      document.querySelector('[data-search-close]')?.addEventListener('click', () => search.close());
+      search.addEventListener('click', (event) => event.target === search && search.close());
+      input.addEventListener('input', runSearch);
+      document.addEventListener('keydown', (event) => {
+        const typing = (event.target as HTMLElement).closest('input, textarea, [contenteditable]');
+        const shortcut = (event.key === '/' && !typing) || (event.key.toLowerCase() === 'k' && (event.metaKey || event.ctrlKey));
+        if (!shortcut) return;
+        event.preventDefault();
+        openSearch();
+      });
+
+      const lightbox = document.querySelector<HTMLDialogElement>('#lightbox')!;
+      const lightboxImage = lightbox.querySelector('img')!;
+      document.querySelectorAll<HTMLImageElement>('.prose img').forEach((image) => {
+        if (image.closest('a')) return;
+        image.addEventListener('click', () => {
+          lightboxImage.src = image.dataset.zoom ?? (image.currentSrc || image.src);
+          lightboxImage.alt = image.alt;
+          lightbox.showModal();
+        });
+      });
+      lightbox.addEventListener('click', () => lightbox.close());
+
+      document.querySelectorAll<HTMLPreElement>('.prose pre').forEach((block) => {
+        const wrapper = document.createElement('div');
+        const button = document.createElement('button');
+        wrapper.className = 'code-block';
+        button.className = 'copy-button';
+        button.type = 'button';
+        button.textContent = '복사';
+        block.replaceWith(wrapper);
+        wrapper.append(block, button);
+        button.addEventListener('click', async () => {
+          await navigator.clipboard.writeText(block.innerText);
+          button.textContent = '복사됨';
+          setTimeout(() => (button.textContent = '복사'), 1600);
+        });
+      });
+
+      const tocLinks = [...document.querySelectorAll<HTMLAnchorElement>('.toc a')];
+      if (tocLinks.length) {
+        const byId = new Map(tocLinks.map((link) => [decodeURIComponent(link.hash.slice(1)), link]));
+        const headings = [...byId.keys()].map((id) => document.getElementById(id)).filter((heading) => heading !== null);
+        const activate = () => {
+          const current = headings.filter((heading) => heading.getBoundingClientRect().top < 120).pop() ?? headings[0];
+          tocLinks.forEach((link) => link.classList.toggle('active', link === byId.get(current?.id ?? '')));
+        };
+        const observer = new IntersectionObserver(activate, { rootMargin: '-100px 0px -60% 0px', threshold: [0, 1] });
+        headings.forEach((heading) => observer.observe(heading));
+        activate();
+      }
+    </script>
+  </body>
+</html>

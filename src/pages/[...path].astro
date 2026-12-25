@@ -1,0 +1,243 @@
+---
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { COMMENTS, SITE } from '../consts';
+import { enhanceArticleHtml } from '../lib/html';
+import { responsiveAttributes } from '../lib/images';
+import { getPosts, relatedTo, seriesOf, slugify } from '../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post, index) => ({
+    params: { path: post.path.replace(/^\/|\/$/g, '') },
+    props: {
+      post,
+      newer: posts[index - 1],
+      older: posts[index + 1],
+      series: seriesOf(posts, post),
+      related: relatedTo(posts, post),
+    },
+  }));
+}
+
+const { post, newer, older, series, related } = Astro.props;
+const seriesIndex = series.indexOf(post);
+const nextInSeries = series[seriesIndex + 1];
+const cover = post.cover && responsiveAttributes(post.cover, '(max-width: 760px) calc(100vw - 2.25rem), 720px');
+const { headings } = await render(post.entry);
+const html = enhanceArticleHtml(post.entry.rendered?.html ?? '', post);
+const toc = headings.filter(({ depth }) => depth >= 2 && depth <= 4);
+const url = new URL(post.path, SITE.url).href;
+const shareTargets = [
+  { label: 'X', href: `https://twitter.com/intent/tweet?url=${encodeURIComponent(url)}&text=${encodeURIComponent(post.title)}` },
+  { label: 'Facebook', href: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}` },
+  { label: 'LinkedIn', href: `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}` },
+];
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: post.title,
+  description: post.excerpt,
+  datePublished: post.date.toISOString(),
+  dateModified: post.date.toISOString(),
+  mainEntityOfPage: url,
+  inLanguage: 'ko',
+  keywords: post.tags.join(', '),
+  image: [new URL(post.shareImage, SITE.url).href],
+  author: { '@type': 'Person', name: SITE.author, url: SITE.authorUrl },
+  publisher: { '@type': 'Person', name: SITE.author, url: SITE.url },
+};
+---
+
+<Base
+  title={post.title}
+  description={post.excerpt}
+  path={post.path}
+  image={post.shareImage}
+  article={{ publishedTime: post.date.toISOString(), tags: post.tags, section: post.categories[0] }}
+  jsonLd={jsonLd}
+>
+  <article class="article-layout" data-pagefind-body>
+    <header class="article-head">
+      <h1>{post.title}</h1>
+      <div class="article-meta" data-pagefind-ignore>
+        <time datetime={post.dateText}>{post.dateText.replaceAll('-', '.')}</time>
+        <span>읽는 시간 {post.minutes}분</span>
+        {post.categories.map((category) => <a href={`/categories/${slugify(category)}/`}>{category}</a>)}
+      </div>
+    </header>
+
+    {
+      toc.length > 1 && (
+        <aside class="toc" data-pagefind-ignore>
+          <nav aria-label="목차">
+            <h2>목차</h2>
+            <ol>
+              {toc.map(({ slug, text, depth }) => (
+                <li>
+                  <a href={`#${slug}`} data-depth={depth}>
+                    {text}
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        </aside>
+      )
+    }
+
+    {
+      cover && (
+        <figure class="article-cover" data-pagefind-ignore>
+          <img
+            src={cover.src}
+            srcset={cover.srcset}
+            sizes={cover.sizes}
+            width={cover.width}
+            height={cover.height}
+            alt=""
+            decoding="async"
+            fetchpriority="high"
+          />
+        </figure>
+      )
+    }
+
+    {
+      series.length > 1 && (
+        <details class="series" data-pagefind-ignore>
+          <summary>
+            <span>시리즈</span>
+            <strong>{post.series}</strong>
+            <small>
+              {seriesIndex + 1} / {series.length}
+            </small>
+          </summary>
+          <ol>
+            {series.map((part) => (
+              <li>
+                {part === post ? <span aria-current="page">{part.title}</span> : <a href={part.path}>{part.title}</a>}
+              </li>
+            ))}
+          </ol>
+        </details>
+      )
+    }
+
+    <div class="prose" set:html={html} />
+
+    <footer class="article-foot" data-pagefind-ignore>
+      {
+        nextInSeries && (
+          <a class="series-next" href={nextInSeries.path}>
+            <small>{post.series} · 다음 편</small>
+            <strong>{nextInSeries.title}</strong>
+          </a>
+        )
+      }
+      {
+        post.tags.length > 0 && (
+          <ul class="term-list">
+            {post.tags.map((tag) => (
+              <li>
+                <a class="term" href={`/tags/${slugify(tag)}/`}>
+                  {tag}
+                </a>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+      <div class="share">
+        <span>공유</span>
+        {
+          shareTargets.map(({ label, href }) => (
+            <a class="link-row-item" href={href} target="_blank" rel="noopener noreferrer">
+              {label}
+            </a>
+          ))
+        }
+        <button type="button" data-copy-link={url}>링크 복사</button>
+      </div>
+    </footer>
+
+    {
+      related.length > 0 && (
+        <section class="related" data-pagefind-ignore>
+          <h2>관련 글</h2>
+          <ul>
+            {related.map((other) => (
+              <li>
+                <a href={other.path}>
+                  <span>{other.title}</span>
+                  <time datetime={other.dateText}>{other.dateText.replaceAll('-', '.')}</time>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    <nav class="pager" aria-label="이전 글과 다음 글" data-pagefind-ignore>
+      {
+        older && (
+          <a class="prev" href={older.path}>
+            <small>이전 글</small>
+            <strong>{older.title}</strong>
+          </a>
+        )
+      }
+      {
+        newer && (
+          <a class="next" href={newer.path}>
+            <small>다음 글</small>
+            <strong>{newer.title}</strong>
+          </a>
+        )
+      }
+    </nav>
+
+    <section class="comments" id="comments" data-pagefind-ignore data-repo={COMMENTS.repo} data-issue-term={COMMENTS.issueTerm} data-label={COMMENTS.label}></section>
+  </article>
+</Base>
+
+<script>
+  const copyButton = document.querySelector<HTMLButtonElement>('[data-copy-link]');
+  copyButton?.addEventListener('click', async () => {
+    await navigator.clipboard.writeText(copyButton.dataset.copyLink ?? location.href);
+    copyButton.textContent = '복사됨';
+    setTimeout(() => (copyButton.textContent = '링크 복사'), 1600);
+  });
+
+  const comments = document.querySelector<HTMLElement>('#comments');
+  const utterancesTheme = () => (document.documentElement.dataset.theme === 'dark' ? 'github-dark' : 'github-light');
+
+  if (comments) {
+    const loadComments = () => {
+      const script = document.createElement('script');
+      script.src = 'https://utteranc.es/client.js';
+      script.async = true;
+      script.crossOrigin = 'anonymous';
+      script.setAttribute('repo', comments.dataset.repo ?? '');
+      script.setAttribute('issue-term', comments.dataset.issueTerm ?? 'pathname');
+      script.setAttribute('label', comments.dataset.label ?? '');
+      script.setAttribute('theme', utterancesTheme());
+      comments.append(script);
+    };
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        observer.disconnect();
+        loadComments();
+      },
+      { rootMargin: '600px' },
+    );
+    observer.observe(comments);
+    document.addEventListener('themechange', () => {
+      comments
+        .querySelector<HTMLIFrameElement>('iframe.utterances-frame')
+        ?.contentWindow?.postMessage({ type: 'set-theme', theme: utterancesTheme() }, 'https://utteranc.es');
+    });
+  }
+</script>

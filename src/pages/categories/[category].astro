@@ -1,0 +1,13 @@
+---
+import TermPage from '../../components/TermPage.astro';
+import { getPosts, groupByTerm } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  const terms = groupByTerm(await getPosts(), (post) => post.categories);
+  return terms.map((term) => ({ params: { category: term.slug }, props: { term } }));
+}
+
+const { term } = Astro.props;
+---
+
+<TermPage kind="카테고리" base="/categories/" term={term} />
